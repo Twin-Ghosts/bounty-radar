@@ -1,17 +1,19 @@
 import { fetchOpire } from './sources/opire.js';
 import { fetchBountyHub } from './sources/bountyhub.js';
 import { fetchBoss } from './sources/boss.js';
+import { fetchSuperteam } from './sources/superteam.js';
 import { fetchGitHub } from './sources/github.js';
 import { enrichWithGitHub } from './enrich.js';
 import { scoreAll } from './score.js';
 
-export const DEFAULT_PLATFORMS = ['opire', 'bountyhub', 'boss'];
-export const KNOWN_PLATFORMS = ['opire', 'bountyhub', 'boss', 'github'];
+export const DEFAULT_PLATFORMS = ['opire', 'bountyhub', 'boss', 'superteam'];
+export const KNOWN_PLATFORMS = ['opire', 'bountyhub', 'boss', 'superteam', 'github'];
 
 const FETCHERS = {
   opire: fetchOpire,
   bountyhub: fetchBountyHub,
   boss: fetchBoss,
+  superteam: fetchSuperteam,
   github: fetchGitHub,
 };
 

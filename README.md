@@ -10,29 +10,34 @@ pulls the public feeds, checks every listing against live GitHub data, and print
 transparent score so you can skip the noise in seconds.
 
 ```
-SCORE  AMOUNT   ESCROW    COMPETITION                   TARGET                         SOURCE     TITLE
------  -------  --------  ----------------------------  -----------------------------  ---------  -------------------------------
- 49    $15,999  escrowed  prs:2                         microg/GmsCore#2994            bountyhub  [BOUNTY] RCS Support [14999$]
- 26    $300     escrowed  prs:12                        microg/GmsCore#1272            bountyhub  Implementation of Nearby Share
- 23    $150     escrowed  prs:19                        microg/GmsCore#580             bountyhub  What's the status on Google Cast ...
- 20    $2,340   escrowed  prs:26                        microg/GmsCore#2843            bountyhub  [BOUNTY] WearOS Support
-  8    $160     escrowed  prs:17                        gqrx-sdr/gqrx#1445             bountyhub  SoapyRemote device frequently crashes ...
-  0    $2,434   unknown   prs:6                         kistek/boss-demo#3             boss       Demo GitHub Issue with Bounty
-  0    $1,050   unknown   prs:19                        jbilcke-hf/clapper#5           boss       Improve ComfyUI integration
-  0    $10      promised  prs:44                        Emmanuel-Ugochukwu1/...re#3    bountyhub  test: add test fixtures ...
+SCORE  AMOUNT   ESCROW    COMPETITION      TARGET                 SOURCE     TITLE
+-----  -------  --------  ---------------  ---------------------  ---------  -------------------------------
+ 49    $15,999  escrowed  prs:2            microg/GmsCore#2994    bountyhub  [BOUNTY] RCS Support [14999$]
+ 35    $1,000   unknown   subs:0           earn.superteam.fun     superteam  Superteam UK Internships with Startups
+ 31    $300     unknown   subs:2           earn.superteam.fun     superteam  Write a Twitter thread on MeteoraMY LP ...
+ 26    $300     escrowed  prs:12           microg/GmsCore#1272    bountyhub  Implementation of Nearby Share
+ 23    $150     escrowed  prs:19           microg/GmsCore#580     bountyhub  What's the status on Google Cast ...
+ 20    $2,340   escrowed  prs:26           microg/GmsCore#2843    bountyhub  [BOUNTY] WearOS Support
+  8    $160     escrowed  prs:17           gqrx-sdr/gqrx#1445     bountyhub  SoapyRemote device frequently crashes ...
+  0    $2,434   unknown   prs:6            kistek/boss-demo#3     boss       Demo GitHub Issue with Bounty
+  0    $1,050   unknown   prs:19           jbilcke-hf/clapper#5   boss       Improve ComfyUI integration
 ```
 
 Sample run: `bounty-radar --enrich --reasons --no-color --min 1 --exclude SPLURT-Station/S.P.L.U.R.T-tg`
-on 2026-12-22. Of 37 listings that the platforms report as open, 16 were already closed on
-GitHub or filtered out; of the 21 survivors, 5 scored above 0 — the highest a $15,999
-Android project with only 2 competing PRs. Every BOSS.dev listing scored 0: all of them
-are stale or already carry 5–60 competing pull requests.
+on 2026-12-22. Of 45 listings that the platforms report as open, 16 were already closed on
+GitHub or filtered out; of the 29 survivors, 12 scored above 0 and only 6 reached 20.
+Only one listing is both escrowed and lightly contested — a $15,999 Android project with
+2 competing PRs. Every BOSS.dev listing scored 0 (stale, 5–60 competing PRs), every
+Superteam listing is flagged `HUMAN_ONLY`, and the two Superteam entries near the top
+have 0 and 2 submissions. Submissions that allow AI agents are tracked via the
+`agentAccess` field, and none were open on this run.
 
 ## What it does
 
 1. **Fetches** open listings from [Opire](https://opire.dev),
-   [BountyHub](https://bountyhub.dev) and [BOSS.dev](https://boss.dev), and optionally
-   from GitHub issue search (`--github`).
+   [BountyHub](https://bountyhub.dev), [BOSS.dev](https://boss.dev) and
+   [Superteam Earn](https://earn.superteam.fun), and optionally from GitHub issue search
+   (`--github`).
 2. **Normalises** them into one schema: amount, escrow status, assignment, claimed/frozen
    flags, claimer/trying counts, issue state.
 3. **Verifies against GitHub** (`--enrich`): replaces the platform's cached issue state
@@ -47,7 +52,7 @@ Requires Node.js 20+ and has **zero runtime dependencies**.
 ```bash
 git clone https://github.com/Twin-Ghosts/bounty-radar.git
 cd bounty-radar
-node bin/bounty-radar.js                  # basic table (Opire + BountyHub + BOSS.dev)
+node bin/bounty-radar.js                  # basic table (Opire + BountyHub + BOSS.dev + Superteam)
 node bin/bounty-radar.js --enrich --reasons
 node bin/bounty-radar.js --enrich --exclude SPLURT-Station/S.P.L.U.R.T-tg --min 1
 ```
@@ -59,9 +64,9 @@ token: `export GH_TOKEN=$(gh auth token)` (PowerShell: `$env:GH_TOKEN = gh auth 
 Usage:
   bounty-radar [options]
 
-  --platform <list>   Comma-separated sources: opire, bountyhub, boss, github
-                      (default: opire,bountyhub,boss)
-  --github            Shorthand for --platform opire,bountyhub,boss,github (needs a token)
+  --platform <list>   Comma-separated sources: opire, bountyhub, boss, superteam, github
+                      (default: opire,bountyhub,boss,superteam)
+  --github            Shorthand for --platform opire,bountyhub,boss,superteam,github (needs a token)
   --enrich            Check each listing against live GitHub data (issue state, linked PRs,
                       repo liveness). Needs GH_TOKEN or GITHUB_TOKEN
   --min <usd>         Drop listings below this amount
@@ -93,6 +98,8 @@ Higher = more worth your time. Base score is 50.
 | Each linked PR | −8, capped at −45 | this is the swarm |
 | Each claimer (Opire) | −2, capped at −15 | |
 | Each 3 "trying" users (Opire) | −1, capped at −10 | |
+| Each submission (Superteam Earn) | −2, capped at −30 | same swarm dynamics as PRs |
+| Listing is human-only (`agentAccess=HUMAN_ONLY`) | −10 | terms exclude AI agents |
 | 10+ issue comments | −1 per 10, capped at −10 | noise / long thread |
 | Repo archived | −30 | no merges will happen |
 | Repo < 5 stars | −10 | usually a stub or a farm |
@@ -123,14 +130,16 @@ fully auditable.
       "claimed": false,
       "frozen": false,
       "issueState": "open",
-      "competition": { "claimers": null, "trying": null, "comments": 703, "linkedPRs": 2 },
+      "competition": { "claimers": null, "trying": null, "comments": 703, "linkedPRs": 2, "submissions": null },
       "repoMeta": { "stars": 15852, "pushedAt": "2026-12-21T14:57:59Z", "archived": false, "isFork": false },
+      "deadline": null,
+      "agentAccess": null,
       "score": 49,
       "reasons": ["funds escrowed (+25)", "2 competing PRs (-16)", "703 issue comments (-10)"]
     }
   ],
   "errors": [],
-  "stats": { "fetched": 37, "kept": 21 }
+  "stats": { "fetched": 45, "kept": 29 }
 }
 ```
 
@@ -155,6 +164,11 @@ for (const opp of result.opportunities) {
   the website itself uses (its origin-detail endpoint needs auth). BOSS.dev does not expose
   escrow status, and payouts are restricted to residents of supported countries — check
   their terms before working on a listing.
+- **Superteam Earn** — public JSON feed (`earn.superteam.fun/api/listings?status=open`,
+  what the site itself uses). Rewards are paid through Superteam, so escrow status is
+  `unknown` here; the feed's `agentAccess` field (`HUMAN_ONLY` / `AGENT_ALLOWED`) is kept
+  on each listing and reflected in the score. Non-USD rewards are listed without a dollar
+  amount.
 - **GitHub** (`--github`) — two issue searches (`label:bounty`, `"bounty" in:title`).
   Reward terms and amounts there are parsed from text and are unverified by design.
 - The score is a heuristic priority signal, not a guarantee. Always open the issue and
@@ -168,7 +182,7 @@ for (const opp of result.opportunities) {
 ## Development
 
 ```bash
-node --test        # 32 tests, node:test, no dependencies, network mocked via fixtures
+node --test        # 35 tests, node:test, no dependencies, network mocked via fixtures
 node bin/bounty-radar.js --fixture fixtures/combined.json --no-color --reasons   # offline demo
 ```
 

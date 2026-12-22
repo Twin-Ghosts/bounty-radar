@@ -10,13 +10,15 @@ function fixtureFetch() {
   const opire = readFixture('opire.json');
   const bountyhub = { data: readFixture('bountyhub.json').data, hasNextPage: false };
   const boss = readFixture('boss.json');
+  const superteam = readFixture('superteam.json');
   const fetchImpl = async (url) => {
     if (url.includes('api.opire.dev/rewards')) return { ok: true, status: 200, statusText: 'OK', json: async () => opire };
     if (url.includes('api.bountyhub.dev/api/bounties')) return { ok: true, status: 200, statusText: 'OK', json: async () => bountyhub };
     if (url.includes('api.boss.dev/rpc/issues/gh/unsolved')) return { ok: true, status: 200, statusText: 'OK', json: async () => boss };
+    if (url.includes('earn.superteam.fun/api/listings')) return { ok: true, status: 200, statusText: 'OK', json: async () => superteam };
     return { ok: false, status: 500, statusText: 'boom', json: async () => ({}) };
   };
-  return { fetchImpl, opire, bountyhub, boss };
+  return { fetchImpl, opire, bountyhub, boss, superteam };
 }
 
 const NOW = new Date('2026-12-22T00:00:00Z');
@@ -25,8 +27,8 @@ test('scan ranks all default platforms and prefers escrowed listings', async () 
   const { fetchImpl } = fixtureFetch();
   const result = await scan({ fetchImpl, now: NOW });
   assert.equal(result.errors.length, 0);
-  assert.equal(result.stats.fetched, 37);
-  assert.equal(result.stats.kept, 37);
+  assert.equal(result.stats.fetched, 45);
+  assert.equal(result.stats.kept, 45);
 
   const scores = result.opportunities.map((o) => o.score);
   assert.deepEqual(scores, [...scores].sort((a, b) => b - a));
@@ -43,13 +45,23 @@ test('scan ranks all default platforms and prefers escrowed listings', async () 
   const kistek = boss.find((o) => o.repo === 'kistek/boss-demo' && o.issueNumber === 3);
   assert.equal(kistek.amount.value, 2434);
   assert.ok(kistek.notes.some((n) => n.includes('legal residents')));
+
+  const superteam = result.opportunities.filter((o) => o.source === 'superteam');
+  assert.equal(superteam.length, 8);
+  const zeroSubs = superteam.find((o) => o.competition.submissions === 0);
+  assert.equal(zeroSubs.agentAccess, 'HUMAN_ONLY');
+  assert.equal(zeroSubs.score, 35);
+  assert.equal(zeroSubs.deadline, '2027-02-13T23:59:59.000Z');
+  const swarmed = superteam.find((o) => o.competition.submissions > 100);
+  assert.ok(swarmed.reasons.some((r) => r.includes('human-only')));
+  assert.ok(swarmed.reasons.some((r) => r.includes('submissions')));
 });
 
 test('scan filters by amount, top and platform', async () => {
   const { fetchImpl } = fixtureFetch();
   const big = await scan({ fetchImpl, now: NOW, minAmount: 100 });
   assert.ok(big.opportunities.every((o) => o.amount.value >= 100));
-  assert.ok(big.opportunities.length < 37);
+  assert.ok(big.opportunities.length < 45);
 
   const two = await scan({ fetchImpl, now: NOW, top: 2 });
   assert.equal(two.opportunities.length, 2);
@@ -62,9 +74,13 @@ test('scan filters by amount, top and platform', async () => {
   const bossOnly = await scan({ fetchImpl, now: NOW, platforms: ['boss'] });
   assert.equal(bossOnly.opportunities.length, 9);
 
+  const superteamOnly = await scan({ fetchImpl, now: NOW, platforms: ['superteam'] });
+  assert.equal(superteamOnly.opportunities.length, 8);
+  assert.ok(superteamOnly.opportunities.every((o) => o.source === 'superteam'));
+
   const noSplurt = await scan({ fetchImpl, now: NOW, excludeRepos: ['SPLURT-Station/S.P.L.U.R.T-tg'] });
   assert.ok(noSplurt.opportunities.every((o) => o.repo !== 'SPLURT-Station/S.P.L.U.R.T-tg'));
-  assert.equal(noSplurt.stats.kept, 37 - 5);
+  assert.equal(noSplurt.stats.kept, 45 - 5);
 });
 
 test('scan isolates a failing source and reports it', async () => {
@@ -117,6 +133,15 @@ test('renderSummary and renderNotes surface warnings', async () => {
   assert.match(summary, /kept 0 of 0/);
   assert.match(summary, /warning \[orire\]/);
   assert.match(renderNotes(result.opportunities), /^$/);
+});
+
+test('renderTable shows submission counts and a host target for non-GitHub listings', async () => {
+  const { fetchImpl } = fixtureFetch();
+  const result = await scan({ fetchImpl, now: NOW, platforms: ['superteam'] });
+  const table = renderTable(result.opportunities, { color: false });
+  assert.match(table, /subs:115/);
+  assert.match(table, /earn\.superteam\.fun/);
+  assert.ok(!table.includes('?#?'));
 });
 
 test('formatAmount and truncate helpers', () => {

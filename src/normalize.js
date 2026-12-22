@@ -25,6 +25,8 @@ export function makeOpportunity(fields) {
     repoMeta = null,
     createdAt = null,
     updatedAt = null,
+    deadline = null,
+    agentAccess = null,
     notes = [],
   } = fields;
 
@@ -47,10 +49,13 @@ export function makeOpportunity(fields) {
       trying: competition.trying ?? null,
       comments: competition.comments ?? null,
       linkedPRs: competition.linkedPRs ?? null,
+      submissions: competition.submissions ?? null,
     },
     repoMeta,
     createdAt,
     updatedAt,
+    deadline,
+    agentAccess,
     notes: [...notes],
   };
 }

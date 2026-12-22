@@ -29,6 +29,8 @@ test('makeOpportunity fills defaults', () => {
   assert.equal(opp.escrow, 'unknown');
   assert.equal(opp.amount, null);
   assert.equal(opp.claimed, false);
-  assert.deepEqual(opp.competition, { claimers: null, trying: null, comments: null, linkedPRs: null });
+  assert.deepEqual(opp.competition, { claimers: null, trying: null, comments: null, linkedPRs: null, submissions: null });
+  assert.equal(opp.deadline, null);
+  assert.equal(opp.agentAccess, null);
   assert.deepEqual(opp.notes, []);
 });

@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { mapOpireReward } from '../src/sources/opire.js';
 import { mapBountyHubBounty } from '../src/sources/bountyhub.js';
 import { mapBossIssue } from '../src/sources/boss.js';
+import { mapSuperteamListing } from '../src/sources/superteam.js';
 import { mapGitHubIssue } from '../src/sources/github.js';
 
 const readFixture = (name) => JSON.parse(readFileSync(new URL(`../fixtures/${name}`, import.meta.url), 'utf8'));
@@ -107,6 +108,48 @@ test('boss mapping drops solved listings and tolerates missing fields', () => {
   assert.equal(opp.repo, null);
   assert.equal(opp.issueNumber, null);
   assert.ok(opp.notes.some((n) => n.includes('no dollar amount')));
+});
+
+test('superteam fixture maps rewards, submissions and agent access', () => {
+  const raw = readFixture('superteam.json');
+  const mapped = raw.map(mapSuperteamListing).filter(Boolean);
+  assert.equal(mapped.length, raw.length);
+
+  const multi = mapped.find((o) => o.url.includes('multihopper'));
+  assert.equal(multi.source, 'superteam');
+  assert.equal(multi.amount.value, 5000);
+  assert.equal(multi.amount.currency, 'USD');
+  assert.equal(multi.escrow, 'unknown');
+  assert.equal(multi.agentAccess, 'HUMAN_ONLY');
+  assert.equal(multi.competition.submissions, 115);
+  assert.equal(multi.issueState, 'unknown');
+  assert.equal(multi.repo, null);
+  assert.ok(multi.notes.some((n) => n.includes('human-only')));
+
+  const usdg = mapped.find((o) => o.url.includes('superteam-uk-internships'));
+  assert.equal(usdg.amount.value, 1000);
+  assert.equal(usdg.deadline, '2027-02-13T23:59:59.000Z');
+});
+
+test('superteam maps non-USD rewards without inventing a dollar value and flags agents', () => {
+  const base = {
+    id: 'abc',
+    slug: 'demo',
+    title: 'Demo',
+    rewardAmount: 40,
+    token: 'SOL',
+    agentAccess: 'AGENT_ALLOWED',
+    type: 'project',
+    deadline: '2027-01-01T00:00:00.000Z',
+    _count: { Comments: 0, Submission: 0 },
+  };
+  const opp = mapSuperteamListing(base);
+  assert.equal(opp.amount, null);
+  assert.ok(opp.notes.some((n) => n.includes('40 SOL')));
+  assert.ok(opp.notes.some((n) => n.includes('explicitly allowed')));
+  assert.ok(opp.notes.some((n) => n.includes('listing type is project')));
+  assert.equal(mapSuperteamListing({ id: 'x' }), null);
+  assert.equal(mapSuperteamListing(null), null);
 });
 
 test('github issue mapping extracts repo, amount and skips pull requests', () => {

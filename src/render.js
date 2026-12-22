@@ -32,9 +32,19 @@ function competitionLabel(opp) {
   const parts = [];
   const c = opp.competition ?? {};
   if (typeof c.linkedPRs === 'number') parts.push(`prs:${c.linkedPRs}`);
+  if (typeof c.submissions === 'number') parts.push(`subs:${c.submissions}`);
   if (c.claimers) parts.push(`claimers:${c.claimers}`);
   if (c.trying) parts.push(`trying:${c.trying}`);
   return parts.length ? parts.join(' ') : '-';
+}
+
+function targetLabel(opp) {
+  if (opp.repo) return `${opp.repo}${opp.issueNumber ? `#${opp.issueNumber}` : ''}`;
+  try {
+    return new URL(opp.url).hostname.replace(/^www\./, '');
+  } catch {
+    return '-';
+  }
 }
 
 export function renderTable(opportunities, { color = true, reasons = false, titleWidth = 64 } = {}) {
@@ -45,7 +55,7 @@ export function renderTable(opportunities, { color = true, reasons = false, titl
     amount: formatAmount(opp.amount),
     escrow: opp.escrow,
     competition: competitionLabel(opp),
-    target: `${opp.repo ?? '?'}#${opp.issueNumber ?? '?'}`,
+    target: targetLabel(opp),
     title: truncate(opp.title, titleWidth),
     source: opp.source,
     reasons: opp.reasons ?? [],
@@ -82,7 +92,7 @@ export function renderSummary(result) {
   const lines = [];
   lines.push(`bounty-radar @ ${result.generatedAt} — kept ${result.stats.kept} of ${result.stats.fetched} open listings`);
   for (const err of result.errors) lines.push(`warning [${err.platform}]: ${err.message}`);
-  lines.push('score: base 50; +25 escrowed; -15 promised; -40 issue closed; -25 claimed; -35 assigned; -20 frozen; -45..0 competing PRs; -15..0 claimers/trying; -30 archived; -10 stub repo; -15 stale repo');
+  lines.push('score: base 50; +25 escrowed; -15 promised; -40 issue closed; -25 claimed; -35 assigned; -20 frozen; -45..0 competing PRs; -15..0 claimers/trying; -30..0 submissions; -10 human-only; -30 archived; -10 stub repo; -15 stale repo');
   return lines.join('\n');
 }
 

@@ -13,7 +13,7 @@ Usage:
 
 Options:
   --platform <list>   Comma-separated sources: ${KNOWN_PLATFORMS.join(', ')} (default: ${DEFAULT_PLATFORMS.join(',')})
-  --github            Shorthand for --platform opire,bountyhub,boss,github (needs a token)
+  --github            Shorthand for --platform ${[...DEFAULT_PLATFORMS, 'github'].join(',')} (needs a token)
   --enrich            Check each listing against live GitHub data (issue state, linked PRs, repo liveness)
                       Needs GH_TOKEN or GITHUB_TOKEN (tip: export GH_TOKEN=$(gh auth token))
   --min <usd>         Drop listings below this amount
@@ -88,6 +88,7 @@ function fixtureFetch(fixture) {
       'api.opire.dev/rewards': fixture.opire,
       'api.bountyhub.dev/api/bounties': fixture.bountyhub,
       'api.boss.dev/rpc/issues/gh/unsolved': fixture.boss,
+      'api/listings': fixture.superteam,
     };
     const hit = Object.entries(map).find(([needle]) => url.includes(needle));
     if (!hit) throw new Error(`fixture has no response for ${url}`);
