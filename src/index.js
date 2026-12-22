@@ -1,15 +1,17 @@
 import { fetchOpire } from './sources/opire.js';
 import { fetchBountyHub } from './sources/bountyhub.js';
+import { fetchBoss } from './sources/boss.js';
 import { fetchGitHub } from './sources/github.js';
 import { enrichWithGitHub } from './enrich.js';
 import { scoreAll } from './score.js';
 
-export const DEFAULT_PLATFORMS = ['opire', 'bountyhub'];
-export const KNOWN_PLATFORMS = ['opire', 'bountyhub', 'github'];
+export const DEFAULT_PLATFORMS = ['opire', 'bountyhub', 'boss'];
+export const KNOWN_PLATFORMS = ['opire', 'bountyhub', 'boss', 'github'];
 
 const FETCHERS = {
   opire: fetchOpire,
   bountyhub: fetchBountyHub,
+  boss: fetchBoss,
   github: fetchGitHub,
 };
 
@@ -29,6 +31,7 @@ export async function scan(options = {}) {
     includeClosed = false,
     top = 0,
     concurrency = 4,
+    excludeRepos = [],
   } = options;
 
   const wanted = [...new Set(platforms)];
@@ -62,9 +65,11 @@ export async function scan(options = {}) {
     }
   }
 
+  const excluded = new Set(excludeRepos.map((r) => String(r).toLowerCase()));
   const kept = opportunities
     .filter((o) => includeClosed || o.issueState !== 'closed')
-    .filter((o) => (o.amount?.value ?? 0) >= minAmount);
+    .filter((o) => (o.amount?.value ?? 0) >= minAmount)
+    .filter((o) => !excluded.has(String(o.repo ?? '').toLowerCase()));
 
   let ranked = scoreAll(kept, { now });
   if (top > 0) ranked = ranked.slice(0, top);

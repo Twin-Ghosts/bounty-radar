@@ -9,22 +9,24 @@ const readFixture = (name) => JSON.parse(readFileSync(new URL(`../fixtures/${nam
 function fixtureFetch() {
   const opire = readFixture('opire.json');
   const bountyhub = { data: readFixture('bountyhub.json').data, hasNextPage: false };
+  const boss = readFixture('boss.json');
   const fetchImpl = async (url) => {
     if (url.includes('api.opire.dev/rewards')) return { ok: true, status: 200, statusText: 'OK', json: async () => opire };
     if (url.includes('api.bountyhub.dev/api/bounties')) return { ok: true, status: 200, statusText: 'OK', json: async () => bountyhub };
+    if (url.includes('api.boss.dev/rpc/issues/gh/unsolved')) return { ok: true, status: 200, statusText: 'OK', json: async () => boss };
     return { ok: false, status: 500, statusText: 'boom', json: async () => ({}) };
   };
-  return { fetchImpl, opire, bountyhub };
+  return { fetchImpl, opire, bountyhub, boss };
 }
 
 const NOW = new Date('2026-12-22T00:00:00Z');
 
-test('scan ranks both platforms and prefers escrowed listings', async () => {
+test('scan ranks all default platforms and prefers escrowed listings', async () => {
   const { fetchImpl } = fixtureFetch();
   const result = await scan({ fetchImpl, now: NOW });
   assert.equal(result.errors.length, 0);
-  assert.equal(result.stats.fetched, 28);
-  assert.equal(result.stats.kept, 28);
+  assert.equal(result.stats.fetched, 37);
+  assert.equal(result.stats.kept, 37);
 
   const scores = result.opportunities.map((o) => o.score);
   assert.deepEqual(scores, [...scores].sort((a, b) => b - a));
@@ -35,13 +37,19 @@ test('scan ranks both platforms and prefers escrowed listings', async () => {
 
   const gqrx = result.opportunities.find((o) => o.repo === 'gqrx-sdr/gqrx');
   assert.ok(gqrx.reasons.some((r) => r.includes('frozen')));
+
+  const boss = result.opportunities.filter((o) => o.source === 'boss');
+  assert.equal(boss.length, 9);
+  const kistek = boss.find((o) => o.repo === 'kistek/boss-demo' && o.issueNumber === 3);
+  assert.equal(kistek.amount.value, 2434);
+  assert.ok(kistek.notes.some((n) => n.includes('legal residents')));
 });
 
 test('scan filters by amount, top and platform', async () => {
   const { fetchImpl } = fixtureFetch();
   const big = await scan({ fetchImpl, now: NOW, minAmount: 100 });
   assert.ok(big.opportunities.every((o) => o.amount.value >= 100));
-  assert.ok(big.opportunities.length < 28);
+  assert.ok(big.opportunities.length < 37);
 
   const two = await scan({ fetchImpl, now: NOW, top: 2 });
   assert.equal(two.opportunities.length, 2);
@@ -50,6 +58,13 @@ test('scan filters by amount, top and platform', async () => {
   const opireOnly = await scan({ fetchImpl, now: NOW, platforms: ['opire'] });
   assert.equal(opireOnly.opportunities.length, 6);
   assert.ok(opireOnly.opportunities.every((o) => o.source === 'opire'));
+
+  const bossOnly = await scan({ fetchImpl, now: NOW, platforms: ['boss'] });
+  assert.equal(bossOnly.opportunities.length, 9);
+
+  const noSplurt = await scan({ fetchImpl, now: NOW, excludeRepos: ['SPLURT-Station/S.P.L.U.R.T-tg'] });
+  assert.ok(noSplurt.opportunities.every((o) => o.repo !== 'SPLURT-Station/S.P.L.U.R.T-tg'));
+  assert.equal(noSplurt.stats.kept, 37 - 5);
 });
 
 test('scan isolates a failing source and reports it', async () => {

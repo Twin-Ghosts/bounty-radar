@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { mapOpireReward } from '../src/sources/opire.js';
 import { mapBountyHubBounty } from '../src/sources/bountyhub.js';
+import { mapBossIssue } from '../src/sources/boss.js';
 import { mapGitHubIssue } from '../src/sources/github.js';
 
 const readFixture = (name) => JSON.parse(readFileSync(new URL(`../fixtures/${name}`, import.meta.url), 'utf8'));
@@ -79,6 +80,33 @@ test('bountyhub records exclusive assignees from both object and string forms', 
   const fromString = mapBountyHubBounty({ ...base, assignee: 'bob' });
   assert.equal(fromString.assignee, 'bob');
   assert.equal(mapBountyHubBounty({ ...base, assignee: null }).assignee, null);
+});
+
+test('boss fixture maps multi-currency totals to usd and keeps the geo note', () => {
+  const raw = readFixture('boss.json');
+  const mapped = raw.map(mapBossIssue).filter(Boolean);
+  assert.equal(mapped.length, raw.length);
+
+  const kistek = mapped.find((o) => o.url.endsWith('/kistek/boss-demo/issues/3'));
+  assert.equal(kistek.repo, 'kistek/boss-demo');
+  assert.equal(kistek.issueNumber, 3);
+  assert.equal(kistek.amount.value, 2434);
+  assert.equal(kistek.issueState, 'open');
+  assert.equal(kistek.escrow, 'unknown');
+  assert.ok(kistek.notes.some((n) => n.includes('legal residents')));
+
+  const svelte = mapped.find((o) => o.repo === 'sveltejs/svelte');
+  assert.equal(svelte.amount.value, 125);
+});
+
+test('boss mapping drops solved listings and tolerates missing fields', () => {
+  assert.equal(mapBossIssue({ url: 'https://github.com/a/b/issues/1', solvedAt: '2026-01-01' }), null);
+  assert.equal(mapBossIssue(null), null);
+  const opp = mapBossIssue({ url: 'https://github.com/a/b/issues/1', title: 'no amount', usd: 0 });
+  assert.equal(opp.amount.value, 0);
+  assert.equal(opp.repo, null);
+  assert.equal(opp.issueNumber, null);
+  assert.ok(opp.notes.some((n) => n.includes('no dollar amount')));
 });
 
 test('github issue mapping extracts repo, amount and skips pull requests', () => {

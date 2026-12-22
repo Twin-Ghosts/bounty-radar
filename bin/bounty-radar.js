@@ -13,10 +13,11 @@ Usage:
 
 Options:
   --platform <list>   Comma-separated sources: ${KNOWN_PLATFORMS.join(', ')} (default: ${DEFAULT_PLATFORMS.join(',')})
-  --github            Shorthand for --platform opire,bountyhub,github (needs a token)
+  --github            Shorthand for --platform opire,bountyhub,boss,github (needs a token)
   --enrich            Check each listing against live GitHub data (issue state, linked PRs, repo liveness)
                       Needs GH_TOKEN or GITHUB_TOKEN (tip: export GH_TOKEN=$(gh auth token))
   --min <usd>         Drop listings below this amount
+  --exclude <repos>   Comma-separated owner/repo list to drop (e.g. aggregator bots)
   --top <n>           Show only the top n results
   --all               Keep listings whose GitHub issue is closed
   --reasons           Print the scoring reasons under each row
@@ -37,6 +38,7 @@ What the score means (0-100, higher = more worth your time):
 function parseArgs(argv) {
   const opts = {
     platforms: null,
+    excludeRepos: [],
     enrich: false,
     minAmount: 0,
     top: 0,
@@ -61,6 +63,7 @@ function parseArgs(argv) {
       case '--github': opts.platforms = [...DEFAULT_PLATFORMS, 'github']; break;
       case '--enrich': opts.enrich = true; break;
       case '--min': opts.minAmount = Number(next()); break;
+      case '--exclude': opts.excludeRepos = next().split(',').map((s) => s.trim()).filter(Boolean); break;
       case '--top': opts.top = Number(next()); break;
       case '--all': opts.includeClosed = true; break;
       case '--reasons': opts.reasons = true; break;
@@ -84,6 +87,7 @@ function fixtureFetch(fixture) {
     const map = {
       'api.opire.dev/rewards': fixture.opire,
       'api.bountyhub.dev/api/bounties': fixture.bountyhub,
+      'api.boss.dev/rpc/issues/gh/unsolved': fixture.boss,
     };
     const hit = Object.entries(map).find(([needle]) => url.includes(needle));
     if (!hit) throw new Error(`fixture has no response for ${url}`);
@@ -114,6 +118,7 @@ async function main() {
     token: resolveToken(),
     fetchImpl,
     minAmount: opts.minAmount,
+    excludeRepos: opts.excludeRepos,
     includeClosed: opts.includeClosed,
     top: opts.top,
   });
