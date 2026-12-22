@@ -11,11 +11,13 @@ function fixtureFetch() {
   const bountyhub = { data: readFixture('bountyhub.json').data, hasNextPage: false };
   const boss = readFixture('boss.json');
   const superteam = readFixture('superteam.json');
+  const superteamListingHtml = readFileSync(new URL('../fixtures/superteam-listing.html', import.meta.url), 'utf8');
   const fetchImpl = async (url) => {
     if (url.includes('api.opire.dev/rewards')) return { ok: true, status: 200, statusText: 'OK', json: async () => opire };
     if (url.includes('api.bountyhub.dev/api/bounties')) return { ok: true, status: 200, statusText: 'OK', json: async () => bountyhub };
     if (url.includes('api.boss.dev/rpc/issues/gh/unsolved')) return { ok: true, status: 200, statusText: 'OK', json: async () => boss };
     if (url.includes('earn.superteam.fun/api/listings')) return { ok: true, status: 200, statusText: 'OK', json: async () => superteam };
+    if (url.includes('earn.superteam.fun/listing/')) return { ok: true, status: 200, statusText: 'OK', text: async () => superteamListingHtml };
     return { ok: false, status: 500, statusText: 'boom', json: async () => ({}) };
   };
   return { fetchImpl, opire, bountyhub, boss, superteam };
@@ -55,6 +57,9 @@ test('scan ranks all default platforms and prefers escrowed listings', async () 
   const swarmed = superteam.find((o) => o.competition.submissions > 100);
   assert.ok(swarmed.reasons.some((r) => r.includes('human-only')));
   assert.ok(swarmed.reasons.some((r) => r.includes('submissions')));
+  const multi = superteam.find((o) => o.url.includes('multihopper'));
+  assert.equal(multi.region, 'Malaysia');
+  assert.ok(multi.notes.some((n) => n.includes('region-restricted')));
 });
 
 test('scan filters by amount, top and platform', async () => {

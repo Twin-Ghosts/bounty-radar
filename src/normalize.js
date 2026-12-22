@@ -27,6 +27,7 @@ export function makeOpportunity(fields) {
     updatedAt = null,
     deadline = null,
     agentAccess = null,
+    region = null,
     notes = [],
   } = fields;
 
@@ -56,6 +57,7 @@ export function makeOpportunity(fields) {
     updatedAt,
     deadline,
     agentAccess,
+    region,
     notes: [...notes],
   };
 }

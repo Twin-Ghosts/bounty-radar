@@ -155,6 +155,7 @@ fully auditable.
       "repoMeta": { "stars": 15852, "pushedAt": "2026-12-21T14:57:59Z", "archived": false, "isFork": false },
       "deadline": null,
       "agentAccess": null,
+      "region": null,
       "score": 49,
       "reasons": ["funds escrowed (+25)", "2 competing PRs (-16)", "703 issue comments (-10)"]
     }
@@ -189,8 +190,9 @@ for (const opp of result.opportunities) {
   what the site itself uses). Rewards are paid through Superteam, so escrow status is
   `unknown` here; the feed's `agentAccess` field (`HUMAN_ONLY` / `AGENT_ALLOWED`) is kept
   on each listing and reflected in the score. Non-USD rewards are listed without a dollar
-  amount, and many listings are region-restricted — the feed omits that, so check the
-  listing page.
+  amount. The open feed omits region restrictions, so each listing page is also fetched
+  (one small HTML request per listing) to read its `region` — region-locked listings such
+  as *United Kingdom* or *Malaysia* get a note and a `region` field.
 - **GitHub** (`--github`) — two issue searches (`label:bounty`, `"bounty" in:title`).
   Reward terms and amounts there are parsed from text and are unverified by design.
 - The score is a heuristic priority signal, not a guarantee. Always open the issue and
@@ -204,7 +206,7 @@ for (const opp of result.opportunities) {
 ## Development
 
 ```bash
-node --test        # 43 tests, node:test, no dependencies, network mocked via fixtures
+node --test        # 44 tests, node:test, no dependencies, network mocked via fixtures
 node bin/bounty-radar.js --fixture fixtures/combined.json --no-color --reasons   # offline demo
 ```
 

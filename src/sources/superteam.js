@@ -4,6 +4,7 @@ import { makeOpportunity } from '../normalize.js';
 export const SUPERTEAM_URL = 'https://earn.superteam.fun/api/listings?status=open';
 
 const USD_TOKENS = new Set(['USD', 'USDC', 'USDT', 'USDG', 'USDP', 'SUSD', 'USD*']);
+const REGION_RE = /\\?"region\\?":\s*\\?"([^"\\]+)\\?"/;
 
 export function mapSuperteamListing(listing) {
   if (!listing || typeof listing !== 'object' || !listing.slug) return null;
@@ -12,7 +13,6 @@ export function mapSuperteamListing(listing) {
   const usd = USD_TOKENS.has(token.toUpperCase());
   const notes = [
     'superteam: reward is paid through Superteam Earn; escrow is not verifiable from the public feed',
-    'superteam: the feed omits any region restriction — check the Region line on the listing page',
   ];
   if (reward != null && !usd) notes.push(`superteam: reward is ${reward} ${token}, not a USD amount`);
   if (listing.agentAccess === 'HUMAN_ONLY') {
@@ -43,9 +43,38 @@ export function mapSuperteamListing(listing) {
   });
 }
 
+export async function fetchListingRegion(url, { fetchImpl = fetch } = {}) {
+  try {
+    const res = await fetchImpl(url, { headers: { accept: 'text/html', 'user-agent': 'bounty-radar' } });
+    if (!res.ok) return null;
+    const html = await res.text();
+    const region = html.match(REGION_RE)?.[1]?.trim();
+    return region && region.toLowerCase() !== 'global' ? region : null;
+  } catch {
+    return null;
+  }
+}
+
+async function attachRegions(opportunities, { fetchImpl, concurrency = 4 }) {
+  let next = 0;
+  const worker = async () => {
+    while (next < opportunities.length) {
+      const opp = opportunities[next++];
+      const region = await fetchListingRegion(opp.url, { fetchImpl });
+      if (region) {
+        opp.region = region;
+        opp.notes.push(`superteam: region-restricted — only open to people in ${region}`);
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(concurrency, opportunities.length) }, worker));
+}
+
 export async function fetchSuperteam(options = {}) {
-  const { fetchImpl = fetch } = options;
+  const { fetchImpl = fetch, regions = true, concurrency = 4 } = options;
   const data = await fetchJson(SUPERTEAM_URL, { fetchImpl });
   const rows = Array.isArray(data) ? data : (data?.listings ?? []);
-  return rows.map(mapSuperteamListing).filter(Boolean);
+  const opportunities = rows.map(mapSuperteamListing).filter(Boolean);
+  if (regions) await attachRegions(opportunities, { fetchImpl, concurrency });
+  return opportunities;
 }

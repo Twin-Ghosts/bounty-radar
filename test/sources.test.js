@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { mapOpireReward } from '../src/sources/opire.js';
 import { mapBountyHubBounty } from '../src/sources/bountyhub.js';
 import { mapBossIssue } from '../src/sources/boss.js';
-import { mapSuperteamListing } from '../src/sources/superteam.js';
+import { mapSuperteamListing, fetchListingRegion, fetchSuperteam } from '../src/sources/superteam.js';
 import { mapGitHubIssue } from '../src/sources/github.js';
 
 const readFixture = (name) => JSON.parse(readFileSync(new URL(`../fixtures/${name}`, import.meta.url), 'utf8'));
@@ -150,6 +150,33 @@ test('superteam maps non-USD rewards without inventing a dollar value and flags 
   assert.ok(opp.notes.some((n) => n.includes('listing type is project')));
   assert.equal(mapSuperteamListing({ id: 'x' }), null);
   assert.equal(mapSuperteamListing(null), null);
+});
+
+test('superteam detects region restrictions from listing pages', async () => {
+  const page = (region) => ({
+    ok: true,
+    status: 200,
+    text: async () => `<script>self.__next_f.push([1,"{\\"region\\":\\"${region}\\",\\"pocSocials\\":null}"])</script>`,
+  });
+  assert.equal(await fetchListingRegion('https://earn.superteam.fun/listing/a', { fetchImpl: async () => page('Malaysia') }), 'Malaysia');
+  assert.equal(await fetchListingRegion('https://earn.superteam.fun/listing/a', { fetchImpl: async () => page('Global') }), null);
+  assert.equal(await fetchListingRegion('https://earn.superteam.fun/listing/a', { fetchImpl: async () => ({ ok: true, status: 200, text: async () => '<html>no region here</html>' }) }), null);
+  assert.equal(await fetchListingRegion('https://earn.superteam.fun/listing/a', { fetchImpl: async () => ({ ok: false, status: 503 }) }), null);
+  assert.equal(await fetchListingRegion('https://earn.superteam.fun/listing/a', { fetchImpl: async () => { throw new Error('boom'); } }), null);
+
+  const listings = [{ id: '1', slug: 'locked', title: 'Locked', rewardAmount: 100, token: 'USDC', deadline: '2027-01-01T00:00:00Z', _count: { Comments: 0, Submission: 0 } }];
+  const fetchImpl = async (url) => {
+    if (url.includes('/api/listings')) return { ok: true, status: 200, json: async () => listings };
+    if (url.endsWith('/listing/locked')) return page('Nigeria');
+    return { ok: false, status: 404 };
+  };
+  const out = await fetchSuperteam({ fetchImpl });
+  assert.equal(out[0].region, 'Nigeria');
+  assert.ok(out[0].notes.some((n) => n.includes('only open to people in Nigeria')));
+
+  const noRegions = await fetchSuperteam({ fetchImpl, regions: false });
+  assert.equal(noRegions[0].region, null);
+  assert.ok(!noRegions[0].notes.some((n) => n.includes('region-restricted')));
 });
 
 test('github issue mapping extracts repo, amount and skips pull requests', () => {

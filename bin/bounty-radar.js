@@ -98,7 +98,12 @@ function fixtureFetch(fixture) {
       'api/listings': fixture.superteam,
     };
     const hit = Object.entries(map).find(([needle]) => url.includes(needle));
-    if (!hit) throw new Error(`fixture has no response for ${url}`);
+    if (!hit) {
+      if (url.includes('earn.superteam.fun/listing/')) {
+        return { ok: true, status: 200, statusText: 'OK', text: async () => '' };
+      }
+      throw new Error(`fixture has no response for ${url}`);
+    }
     if (hit[1] === undefined) throw new Error(`fixture is missing "${hit[0]}"`);
     return { ok: true, status: 200, statusText: 'OK', json: async () => hit[1] };
   };
