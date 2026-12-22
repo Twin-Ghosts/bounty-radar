@@ -1,4 +1,5 @@
 node_modules/
 scan-output.txt
+scan.json
 state.json
 *.log

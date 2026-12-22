@@ -98,6 +98,11 @@ node bin/bounty-radar.js --state state.json --reasons --new    # later runs: onl
 and `--json` includes `isNew` plus `stats.new`. A cron job or a `sleep` loop around the
 `--new` form is enough to catch listings within minutes of them going live.
 
+For hands-off monitoring, `.github/workflows/watch.yml` runs every 30 minutes, scans
+Superteam Earn, and opens an issue labelled `agent-bounty` for every listing whose
+`agentAccess` is `AGENT_ALLOWED` (issues created this way do not notify anyone by
+default — watch the repo's issues or run the workflow manually).
+
 ## Scoring
 
 Higher = more worth your time. Base score is 50.

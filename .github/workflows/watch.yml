@@ -1,0 +1,25 @@
+name: watch
+
+on:
+  schedule:
+    - cron: '23,53 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  agent-bounties:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Scan Superteam Earn
+        run: node bin/bounty-radar.js --platform superteam --json > scan.json
+      - name: Open an issue for every listing that allows AI agents
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/agent-alerts.mjs scan.json
