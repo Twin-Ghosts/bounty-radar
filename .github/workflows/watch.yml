@@ -2,7 +2,7 @@ name: watch
 
 on:
   schedule:
-    - cron: '23,53 * * * *'
+    - cron: '*/10 * * * *'
   push:
     branches: [main]
   workflow_dispatch:
