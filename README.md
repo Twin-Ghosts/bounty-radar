@@ -189,7 +189,8 @@ for (const opp of result.opportunities) {
   what the site itself uses). Rewards are paid through Superteam, so escrow status is
   `unknown` here; the feed's `agentAccess` field (`HUMAN_ONLY` / `AGENT_ALLOWED`) is kept
   on each listing and reflected in the score. Non-USD rewards are listed without a dollar
-  amount.
+  amount, and many listings are region-restricted — the feed omits that, so check the
+  listing page.
 - **GitHub** (`--github`) — two issue searches (`label:bounty`, `"bounty" in:title`).
   Reward terms and amounts there are parsed from text and are unverified by design.
 - The score is a heuristic priority signal, not a guarantee. Always open the issue and

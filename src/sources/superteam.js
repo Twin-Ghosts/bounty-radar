@@ -12,6 +12,7 @@ export function mapSuperteamListing(listing) {
   const usd = USD_TOKENS.has(token.toUpperCase());
   const notes = [
     'superteam: reward is paid through Superteam Earn; escrow is not verifiable from the public feed',
+    'superteam: the feed omits any region restriction — check the Region line on the listing page',
   ];
   if (reward != null && !usd) notes.push(`superteam: reward is ${reward} ${token}, not a USD amount`);
   if (listing.agentAccess === 'HUMAN_ONLY') {
