@@ -204,13 +204,14 @@ for (const opp of result.opportunities) {
 ## Development
 
 ```bash
-node --test        # 41 tests, node:test, no dependencies, network mocked via fixtures
+node --test        # 43 tests, node:test, no dependencies, network mocked via fixtures
 node bin/bounty-radar.js --fixture fixtures/combined.json --no-color --reasons   # offline demo
 ```
 
 Layout: `bin/` CLI, `src/sources/` platform adapters, `src/enrich.js` live GitHub checks,
-`src/score.js` scoring, `src/state.js` first-seen tracking, `src/render.js` table output,
-`fixtures/` trimmed real API responses used by the tests.
+`src/score.js` scoring, `src/state.js` first-seen tracking, `src/alerts.js` + `scripts/`
+agent-listing alerts, `src/render.js` table output, `fixtures/` trimmed real API responses
+used by the tests.
 
 ## License
 
