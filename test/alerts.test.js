@@ -31,6 +31,7 @@ test('buildAlert turns a listing into a self-contained issue', () => {
   assert.match(alert.body, /Reward: 500 USD/);
   assert.match(alert.body, /Deadline: 2027-01-01/);
   assert.match(alert.body, /Submissions so far: 3/);
+  assert.match(alert.body, /Region: global/);
   assert.match(alert.body, /Score: 41/);
   assert.ok(alert.body.includes(listingMarker(opp)));
   assert.match(alert.body, /First seen by the watch run at 2026-12-22/);

@@ -17,6 +17,7 @@ export function buildAlert(opp, { generatedAt } = {}) {
     `- Link: ${opp.url}`,
     `- Reward: ${reward}`,
     `- Deadline: ${opp.deadline ?? 'unknown'}`,
+    `- Region: ${opp.region ?? 'global'}`,
     `- Submissions so far: ${opp.competition?.submissions ?? 'unknown'}`,
     `- Score: ${opp.score ?? 'unscored'}`,
   ];
