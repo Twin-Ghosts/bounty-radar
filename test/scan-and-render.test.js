@@ -11,16 +11,30 @@ function fixtureFetch() {
   const bountyhub = { data: readFixture('bountyhub.json').data, hasNextPage: false };
   const boss = readFixture('boss.json');
   const superteam = readFixture('superteam.json');
+  const stackernews = readFixture('stackernews.json');
   const superteamListingHtml = readFileSync(new URL('../fixtures/superteam-listing.html', import.meta.url), 'utf8');
-  const fetchImpl = async (url) => {
+  const snResponse = (init) => {
+    const body = JSON.parse(init.body);
+    if (String(body.query).includes('price(')) return { data: { price: stackernews.price } };
+    const cursor = body.variables?.cursor ?? null;
+    let next = null;
+    if (cursor == null) next = stackernews.pages[0];
+    else {
+      const i = stackernews.pages.findIndex((p) => p.cursor === cursor);
+      next = i >= 0 ? stackernews.pages[i + 1] : null;
+    }
+    return { data: { items: { cursor: next?.cursor ?? null, items: next?.items ?? [] } } };
+  };
+  const fetchImpl = async (url, init) => {
     if (url.includes('api.opire.dev/rewards')) return { ok: true, status: 200, statusText: 'OK', json: async () => opire };
     if (url.includes('api.bountyhub.dev/api/bounties')) return { ok: true, status: 200, statusText: 'OK', json: async () => bountyhub };
     if (url.includes('api.boss.dev/rpc/issues/gh/unsolved')) return { ok: true, status: 200, statusText: 'OK', json: async () => boss };
     if (url.includes('earn.superteam.fun/api/listings')) return { ok: true, status: 200, statusText: 'OK', json: async () => superteam };
     if (url.includes('earn.superteam.fun/listing/')) return { ok: true, status: 200, statusText: 'OK', text: async () => superteamListingHtml };
+    if (url.includes('stacker.news/api/graphql')) return { ok: true, status: 200, statusText: 'OK', json: async () => snResponse(init) };
     return { ok: false, status: 500, statusText: 'boom', json: async () => ({}) };
   };
-  return { fetchImpl, opire, bountyhub, boss, superteam };
+  return { fetchImpl, opire, bountyhub, boss, superteam, stackernews };
 }
 
 const NOW = new Date('2026-12-22T00:00:00Z');
@@ -29,8 +43,8 @@ test('scan ranks all default platforms and prefers escrowed listings', async () 
   const { fetchImpl } = fixtureFetch();
   const result = await scan({ fetchImpl, now: NOW });
   assert.equal(result.errors.length, 0);
-  assert.equal(result.stats.fetched, 45);
-  assert.equal(result.stats.kept, 45);
+  assert.equal(result.stats.fetched, 49);
+  assert.equal(result.stats.kept, 49);
 
   const scores = result.opportunities.map((o) => o.score);
   assert.deepEqual(scores, [...scores].sort((a, b) => b - a));
@@ -61,13 +75,28 @@ test('scan ranks all default platforms and prefers escrowed listings', async () 
   const multi = superteam.find((o) => o.url.includes('multihopper'));
   assert.equal(multi.region, 'Malaysia');
   assert.ok(multi.notes.some((n) => n.includes('region-restricted')));
+
+  const sn = result.opportunities.filter((o) => o.source === 'stackernews');
+  assert.equal(sn.length, 4, 'paid, bountyless and below-threshold posts are dropped');
+  const bigSn = sn.find((o) => o.url === 'https://stacker.news/items/1634527');
+  assert.equal(bigSn.amount.value, 114.38);
+  assert.equal(bigSn.amount.currency, 'USD');
+  assert.equal(bigSn.escrow, 'promised');
+  assert.equal(bigSn.competition.comments, 4);
+  assert.ok(bigSn.reasons.some((r) => r.includes('promised')));
+  assert.ok(bigSn.notes.some((n) => n.includes('250,000 sats')));
+  assert.ok(bigSn.notes.some((n) => n.includes('posted in ~AI')));
+  assert.equal(bigSn, result.opportunities.find((o) => o.id === 'stackernews:1634527'));
+  const pageTwo = sn.find((o) => o.url === 'https://stacker.news/items/1629405');
+  assert.ok(pageTwo, 'second fixture page is scanned via cursor');
+  assert.ok(pageTwo.reasons.some((r) => r.includes('30 issue comments')));
 });
 
 test('scan filters by amount, top and platform', async () => {
   const { fetchImpl } = fixtureFetch();
   const big = await scan({ fetchImpl, now: NOW, minAmount: 100 });
   assert.ok(big.opportunities.every((o) => o.amount.value >= 100));
-  assert.ok(big.opportunities.length < 45);
+  assert.ok(big.opportunities.length < 49);
 
   const two = await scan({ fetchImpl, now: NOW, top: 2 });
   assert.equal(two.opportunities.length, 2);
@@ -84,9 +113,13 @@ test('scan filters by amount, top and platform', async () => {
   assert.equal(superteamOnly.opportunities.length, 8);
   assert.ok(superteamOnly.opportunities.every((o) => o.source === 'superteam'));
 
+  const snOnly = await scan({ fetchImpl, now: NOW, platforms: ['stackernews'] });
+  assert.equal(snOnly.opportunities.length, 4);
+  assert.ok(snOnly.opportunities.every((o) => o.source === 'stackernews'));
+
   const noSplurt = await scan({ fetchImpl, now: NOW, excludeRepos: ['SPLURT-Station/S.P.L.U.R.T-tg'] });
   assert.ok(noSplurt.opportunities.every((o) => o.repo !== 'SPLURT-Station/S.P.L.U.R.T-tg'));
-  assert.equal(noSplurt.stats.kept, 45 - 5);
+  assert.equal(noSplurt.stats.kept, 49 - 5);
 });
 
 test('scan isolates a failing source and reports it', async () => {

@@ -10,35 +10,37 @@ pulls the public feeds, checks every listing against live GitHub data, and print
 transparent score so you can skip the noise in seconds.
 
 ```
-SCORE  AMOUNT   ESCROW    COMPETITION      TARGET                 SOURCE     TITLE
------  -------  --------  ---------------  ---------------------  ---------  -------------------------------
- 49    $15,999  escrowed  prs:2            microg/GmsCore#2994    bountyhub  [BOUNTY] RCS Support [14999$]
- 26    $300     escrowed  prs:12           microg/GmsCore#1272    bountyhub  Implementation of Nearby Share
- 25    $1,000   unknown   subs:0           earn.superteam.fun     superteam  Superteam UK Internships with Startups
- 23    $150     escrowed  prs:19           microg/GmsCore#580     bountyhub  What's the status on Google Cast ...
- 21    $300     unknown   subs:2           earn.superteam.fun     superteam  Write a Twitter thread on MeteoraMY LP ...
- 20    $2,340   escrowed  prs:26           microg/GmsCore#2843    bountyhub  [BOUNTY] WearOS Support
-  8    $160     escrowed  prs:17           gqrx-sdr/gqrx#1445     bountyhub  SoapyRemote device frequently crashes ...
-  5    $500     unknown   subs:52          earn.superteam.fun     superteam  Build an Autonomous Capital Agent on Solana ...
-  0    $2,434   unknown   prs:6            kistek/boss-demo#3     boss       Demo GitHub Issue with Bounty
-  0    $1,050   unknown   prs:19           jbilcke-hf/clapper#5   boss       Improve ComfyUI integration
+SCORE  AMOUNT   ESCROW    COMPETITION  TARGET                 SOURCE       TITLE
+-----  -------  --------  -----------  ---------------------  -----------  ------------------------------------
+ 49    $15,999  escrowed  prs:2        microg/GmsCore#2994    bountyhub    [BOUNTY] RCS Support [14999$]
+ 35    $114.42  promised  -            stacker.news           stackernews  MCP Muse vs Bitcoin Update #1: The C...
+ 35    $2.29    promised  -            stacker.news           stackernews  Show Your Build Weekly #15: Post Yo...
+ 33    $4.58    promised  -            stacker.news           stackernews  Stacker Stocks Weekly Close Contest...
+ 26    $300     escrowed  prs:12       microg/GmsCore#1272    bountyhub    Implementation of Nearby Share
+ 25    $1,000   unknown   subs:0       earn.superteam.fun     superteam    Superteam UK Internships with Startups
+ 23    $150     escrowed  prs:19       microg/GmsCore#580     bountyhub    What's the status on Google Cast ...
+ 21    $300     unknown   subs:2       earn.superteam.fun     superteam    Write a Twitter thread on MeteoraMY...
+ 20    $2,340   escrowed  prs:26       microg/GmsCore#2843    bountyhub    [BOUNTY] WearOS Support
+  8    $160     escrowed  prs:17       gqrx-sdr/gqrx#1445     bountyhub    SoapyRemote device frequently crashes
 ```
 
 Sample run: `bounty-radar --enrich --reasons --no-color --min 1 --exclude SPLURT-Station/S.P.L.U.R.T-tg`
-on 2026-12-22. Of 45 listings that the platforms report as open, 16 were already closed on
-GitHub or filtered out; of the 29 survivors, only 6 reached 20. Only one listing is both
-escrowed and lightly contested — a $15,999 Android project with 2 competing PRs. Every
-BOSS.dev listing scored 0 (stale, 5–60 competing PRs), every Superteam listing is flagged
-`HUMAN_ONLY`, and the two Superteam entries near the top are region-locked (United
+on 2026-12-22. Of 49 listings that the platforms report as open, 32 survived the filters
+(`--min 1`, excluded repo, live GitHub issue state), and 9 reached 20. Only one listing is
+both escrowed and lightly contested — a $15,999 Android project with 2 competing PRs.
+Every BOSS.dev listing scored 0 (stale, 5–60 competing PRs), every Superteam listing is
+flagged `HUMAN_ONLY`, and the two Superteam entries near the top are region-locked (United
 Kingdom, Malaysia) with 0 and 2 submissions. Submissions that allow AI agents are tracked
-via the `agentAccess` field, and none were open on this run.
+via the `agentAccess` field, and none were open on this run. The best non-escrowed entry is
+a Stacker News prediction contest (250,000 sats ≈ $114, 4 comments) whose poster pays out
+via Lightning only when awarding it.
 
 ## What it does
 
 1. **Fetches** open listings from [Opire](https://opire.dev),
-   [BountyHub](https://bountyhub.dev), [BOSS.dev](https://boss.dev) and
-   [Superteam Earn](https://earn.superteam.fun), and optionally from GitHub issue search
-   (`--github`).
+   [BountyHub](https://bountyhub.dev), [BOSS.dev](https://boss.dev),
+   [Superteam Earn](https://earn.superteam.fun) and [Stacker News](https://stacker.news),
+   and optionally from GitHub issue search (`--github`).
 2. **Normalises** them into one schema: amount, escrow status, assignment, claimed/frozen
    flags, claimer/trying counts, issue state.
 3. **Verifies against GitHub** (`--enrich`): replaces the platform's cached issue state
@@ -53,7 +55,7 @@ Requires Node.js 20+ and has **zero runtime dependencies**.
 ```bash
 git clone https://github.com/Twin-Ghosts/bounty-radar.git
 cd bounty-radar
-node bin/bounty-radar.js                  # basic table (Opire + BountyHub + BOSS.dev + Superteam)
+node bin/bounty-radar.js                  # basic table (Opire + BountyHub + BOSS.dev + Superteam + Stacker News)
 node bin/bounty-radar.js --enrich --reasons
 node bin/bounty-radar.js --enrich --exclude SPLURT-Station/S.P.L.U.R.T-tg --min 1
 ```
@@ -65,9 +67,9 @@ token: `export GH_TOKEN=$(gh auth token)` (PowerShell: `$env:GH_TOKEN = gh auth 
 Usage:
   bounty-radar [options]
 
-  --platform <list>   Comma-separated sources: opire, bountyhub, boss, superteam, github
-                      (default: opire,bountyhub,boss,superteam)
-  --github            Shorthand for --platform opire,bountyhub,boss,superteam,github (needs a token)
+  --platform <list>   Comma-separated sources: opire, bountyhub, boss, superteam, stackernews, github
+                      (default: opire,bountyhub,boss,superteam,stackernews)
+  --github            Shorthand for --platform opire,bountyhub,boss,superteam,stackernews,github (needs a token)
   --enrich            Check each listing against live GitHub data (issue state, linked PRs,
                       repo liveness). Needs GH_TOKEN or GITHUB_TOKEN
   --min <usd>         Drop listings below this amount
@@ -100,9 +102,10 @@ and `--json` includes `isNew` plus `stats.new`. A cron job or a `sleep` loop aro
 `--new` form is enough to catch listings within minutes of them going live.
 
 For hands-off monitoring, `.github/workflows/watch.yml` runs every 30 minutes, scans
-Superteam Earn, and opens an issue labelled `agent-bounty` for every listing whose
-`agentAccess` is `AGENT_ALLOWED` (issues created this way do not notify anyone by
-default — watch the repo's issues or run the workflow manually).
+Superteam Earn and Stacker News, and opens an issue labelled `agent-bounty` for every
+Superteam listing whose `agentAccess` is `AGENT_ALLOWED`, plus an issue labelled
+`sn-bounty` for every Stacker News sats bounty worth at least $5 (issues created this way
+do not notify anyone by default — watch the repo's issues or run the workflow manually).
 
 ## Scoring
 
@@ -111,7 +114,7 @@ Higher = more worth your time. Base score is 50.
 | Signal | Delta | Why |
 | --- | --- | --- |
 | Funds escrowed (BountyHub `PAID`) | +25 | payout does not depend on the issuer's mood |
-| Payment only promised (BountyHub `PROMISED`) | −15 | issuer may never pay |
+| Payment only promised (BountyHub `PROMISED`, Stacker News bounties) | −15 | issuer may never pay |
 | GitHub issue closed | −40 | listing is stale |
 | Issue state unknown | −5 | not verified |
 | Bounty marked claimed | −25 | someone is already on it |
@@ -138,7 +141,7 @@ fully auditable.
 
 ```json
 {
-  "generatedAt": "2026-12-22T03:01:57.700Z",
+  "generatedAt": "2026-12-22T04:20:23.710Z",
   "opportunities": [
     {
       "source": "bountyhub",
@@ -163,7 +166,7 @@ fully auditable.
     }
   ],
   "errors": [],
-  "stats": { "fetched": 45, "kept": 29 }
+  "stats": { "fetched": 49, "kept": 32 }
 }
 ```
 
@@ -195,6 +198,13 @@ for (const opp of result.opportunities) {
   amount. The open feed omits region restrictions, so each listing page is also fetched
   (one small HTML request per listing) to read its `region` — region-locked listings such
   as *United Kingdom* or *Malaysia* get a note and a `region` field.
+- **Stacker News** — public GraphQL (`stacker.news/api/graphql`): the newest ~600 posts
+  (≈ 10 days, six cursor pages) are scanned for posts carrying an unpaid `bounty` of at
+  least 1,000 sats; awarded posts (`bountyPaidTo`) are skipped. Stacker News bounties are
+  paid by the poster via Lightning only when they award them (`payBounty`), so escrow is
+  `promised` and a note spells this out. Sats are converted with Stacker News' own BTC/USD
+  `price` field (left unconverted if that query fails). Claiming needs a Stacker News
+  account with a Lightning wallet, and the award is at the poster's discretion.
 - **GitHub** (`--github`) — two issue searches (`label:bounty`, `"bounty" in:title`).
   Reward terms and amounts there are parsed from text and are unverified by design.
 - The score is a heuristic priority signal, not a guarantee. Always open the issue and
@@ -208,7 +218,7 @@ for (const opp of result.opportunities) {
 ## Development
 
 ```bash
-node --test        # 44 tests, node:test, no dependencies, network mocked via fixtures
+node --test        # 48 tests, node:test, no dependencies, network mocked via fixtures
 node bin/bounty-radar.js --fixture fixtures/combined.json --no-color --reasons   # offline demo
 ```
 

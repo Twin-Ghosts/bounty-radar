@@ -13,6 +13,8 @@ export async function fetchJson(url, options = {}) {
     headers = {},
     timeoutMs = 20000,
     retries = 1,
+    method,
+    body,
   } = options;
 
   let lastError;
@@ -21,6 +23,8 @@ export async function fetchJson(url, options = {}) {
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
       const res = await fetchImpl(url, {
+        ...(method ? { method } : {}),
+        ...(body !== undefined ? { body } : {}),
         headers: { accept: 'application/json', 'user-agent': 'bounty-radar', ...headers },
         signal: controller.signal,
       });

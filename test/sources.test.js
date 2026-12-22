@@ -6,6 +6,7 @@ import { mapBountyHubBounty } from '../src/sources/bountyhub.js';
 import { mapBossIssue } from '../src/sources/boss.js';
 import { mapSuperteamListing, fetchListingRegion, fetchSuperteam } from '../src/sources/superteam.js';
 import { mapGitHubIssue } from '../src/sources/github.js';
+import { fetchStackerNews, mapStackerNewsItem, satsToUsd, SN_MIN_BOUNTY_SATS } from '../src/sources/stackernews.js';
 
 const readFixture = (name) => JSON.parse(readFileSync(new URL(`../fixtures/${name}`, import.meta.url), 'utf8'));
 
@@ -177,6 +178,68 @@ test('superteam detects region restrictions from listing pages', async () => {
   const noRegions = await fetchSuperteam({ fetchImpl, regions: false });
   assert.equal(noRegions[0].region, null);
   assert.ok(!noRegions[0].notes.some((n) => n.includes('region-restricted')));
+});
+
+test('stacker news maps open sats bounties to promised USD listings', () => {
+  const raw = readFixture('stackernews.json');
+  const { price: btcUsd } = raw;
+  const mapped = raw.pages[0].items.map((item) => mapStackerNewsItem(item, { btcUsd })).filter(Boolean);
+  assert.equal(mapped.length, 3, 'awarded and bountyless posts are dropped');
+
+  const big = mapped.find((o) => o.id === 'stackernews:1634527');
+  assert.equal(big.source, 'stackernews');
+  assert.equal(big.url, 'https://stacker.news/items/1634527');
+  assert.equal(big.amount.value, 114.38);
+  assert.equal(big.amount.currency, 'USD');
+  assert.equal(big.escrow, 'promised');
+  assert.equal(big.issueState, 'open');
+  assert.equal(big.competition.comments, 4);
+  assert.equal(big.deadline, null);
+  assert.equal(big.repo, null);
+  assert.ok(big.notes.some((n) => n.includes('only when awarding it')));
+  assert.ok(big.notes.some((n) => n.includes('250,000 sats ≈ $114.38 at BTC $')));
+  assert.ok(big.notes.some((n) => n.includes('posted in ~AI')));
+
+  assert.equal(mapStackerNewsItem(null), null);
+  assert.equal(mapStackerNewsItem({ id: '1', title: 'no bounty', ncomments: 0 }), null);
+  assert.equal(mapStackerNewsItem({ id: '1', title: 'dust', bounty: SN_MIN_BOUNTY_SATS - 1 }), null);
+  const unpaid = mapStackerNewsItem({ id: '9', title: 't', bounty: 5000, bountyPaidTo: [], ncomments: 1 });
+  assert.equal(unpaid.amount, null);
+  assert.ok(unpaid.notes.some((n) => n.includes('unconverted')));
+  assert.equal(satsToUsd(100000000, 45000), 45000);
+  assert.equal(satsToUsd(1000, null), null);
+});
+
+test('stacker news walks cursors, tolerates a failing price query and surfaces graphql errors', async () => {
+  const raw = readFixture('stackernews.json');
+  const calls = [];
+  const fetchImpl = async (url, init) => {
+    const body = JSON.parse(init.body);
+    if (String(body.query).includes('price(')) {
+      calls.push('price');
+      return { ok: false, status: 503, statusText: 'Unavailable', json: async () => ({}) };
+    }
+    const cursor = body.variables?.cursor ?? null;
+    calls.push(`items:${cursor}`);
+    let next = null;
+    if (cursor == null) next = raw.pages[0];
+    else {
+      const i = raw.pages.findIndex((p) => p.cursor === cursor);
+      next = i >= 0 ? raw.pages[i + 1] : null;
+    }
+    return { ok: true, status: 200, statusText: 'OK', json: async () => ({ data: { items: { cursor: next?.cursor ?? null, items: next?.items ?? [] } } }) };
+  };
+  const opps = await fetchStackerNews({ fetchImpl });
+  assert.equal(opps.length, 4);
+  assert.ok(opps.every((o) => o.amount === null), 'price failure downgrades amounts instead of aborting');
+  assert.deepEqual(calls.filter((c) => c.startsWith('items:')), ['items:null', 'items:cursor-page-1']);
+
+  await assert.rejects(
+    () => fetchStackerNews({
+      fetchImpl: async () => ({ ok: true, status: 200, statusText: 'OK', json: async () => ({ errors: [{ message: 'rate limited' }] }) }),
+    }),
+    /stacker news graphql: rate limited/,
+  );
 });
 
 test('github issue mapping extracts repo, amount and skips pull requests', () => {

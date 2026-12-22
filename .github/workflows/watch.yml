@@ -17,9 +17,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Scan Superteam Earn
-        run: node bin/bounty-radar.js --platform superteam --json > scan.json
-      - name: Open an issue for every listing that allows AI agents
+      - name: Scan Superteam Earn and Stacker News
+        run: node bin/bounty-radar.js --platform superteam,stackernews --json > scan.json
+      - name: Open an issue for every fresh bounty worth a look
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/agent-alerts.mjs scan.json

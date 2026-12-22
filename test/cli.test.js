@@ -20,7 +20,7 @@ test('--state marks the first scan as all new and the second as none', () => {
     const first = run(['--json', '--state', stateFile]);
     assert.equal(first.status, 0, first.stderr);
     const firstResult = JSON.parse(first.stdout);
-    assert.equal(firstResult.stats.new, 45);
+    assert.equal(firstResult.stats.new, 49);
     assert.ok(firstResult.opportunities.every((o) => o.isNew === true));
 
     const second = run(['--json', '--state', stateFile]);

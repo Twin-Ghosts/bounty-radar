@@ -90,8 +90,26 @@ function parseArgs(argv) {
   return opts;
 }
 
+function stackerNewsFixture(fixture, init) {
+  const body = init?.body ? JSON.parse(init.body) : {};
+  if (String(body.query ?? '').includes('price(')) return { data: { price: fixture.price } };
+  const pages = fixture.pages ?? [];
+  const cursor = body.variables?.cursor ?? null;
+  let next = null;
+  if (cursor == null) next = pages[0] ?? null;
+  else {
+    const i = pages.findIndex((p) => p.cursor === cursor);
+    next = i >= 0 ? pages[i + 1] ?? null : null;
+  }
+  return { data: { items: { cursor: next?.cursor ?? null, items: next?.items ?? [] } } };
+}
+
 function fixtureFetch(fixture) {
-  return async (url) => {
+  return async (url, init) => {
+    if (url.includes('stacker.news/api/graphql')) {
+      if (!fixture.stackernews) throw new Error('fixture is missing "stackernews"');
+      return { ok: true, status: 200, statusText: 'OK', json: async () => stackerNewsFixture(fixture.stackernews, init) };
+    }
     const map = {
       'api.opire.dev/rewards': fixture.opire,
       'api.bountyhub.dev/api/bounties': fixture.bountyhub,
