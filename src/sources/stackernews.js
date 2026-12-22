@@ -1,24 +1,26 @@
 import { fetchJson } from '../http.js';
 import { makeOpportunity } from '../normalize.js';
+import { ageDays } from '../score.js';
 
 export const SN_GRAPHQL_URL = 'https://stacker.news/api/graphql';
 export const SN_PRICE_QUERY = '{ price(fiatCurrency: "USD") }';
 export const SN_ITEMS_QUERY = `query items($cursor: String, $limit: Limit) {
-  items(sort: "recent", cursor: $cursor, limit: $limit) {
+  items(sort: "new", type: "bounties_active", cursor: $cursor, limit: $limit) {
     cursor
     items { id title createdAt bounty bountyPaidTo ncomments sub { name } user { name } }
   }
 }`;
 export const SN_MIN_BOUNTY_SATS = 1000;
+export const SN_OLD_NOTE_DAYS = 30;
 const PAGE_SIZE = 100;
-const DEFAULT_PAGES = 6;
+const DEFAULT_PAGES = 5;
 
 export function satsToUsd(sats, btcUsd) {
   if (!Number.isFinite(sats) || !Number.isFinite(btcUsd) || btcUsd <= 0) return null;
   return Math.round((sats / 1e8) * btcUsd * 100) / 100;
 }
 
-export function mapStackerNewsItem(item, { btcUsd = null, minBountySats = SN_MIN_BOUNTY_SATS } = {}) {
+export function mapStackerNewsItem(item, { btcUsd = null, minBountySats = SN_MIN_BOUNTY_SATS, now = new Date() } = {}) {
   if (!item || typeof item !== 'object' || item.id == null) return null;
   const sats = Number(item.bounty);
   if (!Number.isFinite(sats) || sats < minBountySats) return null;
@@ -36,6 +38,10 @@ export function mapStackerNewsItem(item, { btcUsd = null, minBountySats = SN_MIN
   ];
   if (usd != null) notes.push(`sn: ${satsLabel} sats ≈ $${usd} at BTC $${btcUsd}`);
   else notes.push(`sn: ${satsLabel} sats left unconverted (BTC price unavailable)`);
+  const days = item.createdAt ? ageDays(item.createdAt, now) : null;
+  if (days != null && days > SN_OLD_NOTE_DAYS) {
+    notes.push(`sn: posted ${Math.round(days)} days ago — old bounties are often abandoned`);
+  }
 
   return makeOpportunity({
     id: `stackernews:${item.id}`,
@@ -47,6 +53,7 @@ export function mapStackerNewsItem(item, { btcUsd = null, minBountySats = SN_MIN
     escrow: 'promised',
     issueState: 'open',
     createdAt: item.createdAt ?? null,
+    listedAt: item.createdAt ?? null,
     competition: { comments: typeof item.ncomments === 'number' ? item.ncomments : null },
     notes,
   });
@@ -66,7 +73,12 @@ async function snQuery(fetchImpl, query, variables, operationName) {
 }
 
 export async function fetchStackerNews(options = {}) {
-  const { fetchImpl = fetch, pages = DEFAULT_PAGES, minBountySats = SN_MIN_BOUNTY_SATS } = options;
+  const {
+    fetchImpl = fetch,
+    pages = DEFAULT_PAGES,
+    minBountySats = SN_MIN_BOUNTY_SATS,
+    now = new Date(),
+  } = options;
 
   let btcUsd = null;
   try {
@@ -82,7 +94,7 @@ export async function fetchStackerNews(options = {}) {
     const data = await snQuery(fetchImpl, SN_ITEMS_QUERY, { cursor, limit: PAGE_SIZE }, 'items');
     const items = data.items?.items ?? [];
     for (const item of items) {
-      const opp = mapStackerNewsItem(item, { btcUsd, minBountySats });
+      const opp = mapStackerNewsItem(item, { btcUsd, minBountySats, now });
       if (opp) opportunities.push(opp);
     }
     cursor = data.items?.cursor ?? null;

@@ -36,6 +36,8 @@ export async function scan(options = {}) {
     top = 0,
     concurrency = 4,
     excludeRepos = [],
+    sortBy = 'score',
+    sourceOptions = {},
   } = options;
 
   const wanted = [...new Set(platforms)];
@@ -46,7 +48,7 @@ export async function scan(options = {}) {
     wanted.map(async (name) => {
       const fetcher = FETCHERS[name];
       if (!fetcher) throw new Error(`unknown platform "${name}" (known: ${KNOWN_PLATFORMS.join(', ')})`);
-      return { name, items: await fetcher({ fetchImpl, token }) };
+      return { name, items: await fetcher({ fetchImpl, token, now, ...(sourceOptions[name] ?? {}) }) };
     }),
   );
   settled.forEach((result, i) => {
@@ -75,7 +77,7 @@ export async function scan(options = {}) {
     .filter((o) => (o.amount?.value ?? 0) >= minAmount)
     .filter((o) => !excluded.has(String(o.repo ?? '').toLowerCase()));
 
-  let ranked = scoreAll(kept, { now });
+  let ranked = scoreAll(kept, { now, sortBy });
   if (top > 0) ranked = ranked.slice(0, top);
 
   return {

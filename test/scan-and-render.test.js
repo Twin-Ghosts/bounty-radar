@@ -43,8 +43,8 @@ test('scan ranks all default platforms and prefers escrowed listings', async () 
   const { fetchImpl } = fixtureFetch();
   const result = await scan({ fetchImpl, now: NOW });
   assert.equal(result.errors.length, 0);
-  assert.equal(result.stats.fetched, 49);
-  assert.equal(result.stats.kept, 49);
+  assert.equal(result.stats.fetched, 51);
+  assert.equal(result.stats.kept, 51);
 
   const scores = result.opportunities.map((o) => o.score);
   assert.deepEqual(scores, [...scores].sort((a, b) => b - a));
@@ -77,26 +77,34 @@ test('scan ranks all default platforms and prefers escrowed listings', async () 
   assert.ok(multi.notes.some((n) => n.includes('region-restricted')));
 
   const sn = result.opportunities.filter((o) => o.source === 'stackernews');
-  assert.equal(sn.length, 4, 'paid, bountyless and below-threshold posts are dropped');
+  assert.equal(sn.length, 6, 'paid, bountyless and below-threshold posts are dropped');
   const bigSn = sn.find((o) => o.url === 'https://stacker.news/items/1634527');
   assert.equal(bigSn.amount.value, 114.38);
   assert.equal(bigSn.amount.currency, 'USD');
   assert.equal(bigSn.escrow, 'promised');
   assert.equal(bigSn.competition.comments, 4);
+  assert.equal(bigSn.listedAt, '2026-12-21T16:41:54.406Z');
+  assert.equal(bigSn.score, 35);
   assert.ok(bigSn.reasons.some((r) => r.includes('promised')));
+  assert.ok(!bigSn.reasons.some((r) => r.includes('not escrowed')), 'a fresh listing is not stale');
   assert.ok(bigSn.notes.some((n) => n.includes('250,000 sats')));
   assert.ok(bigSn.notes.some((n) => n.includes('posted in ~AI')));
   assert.equal(bigSn, result.opportunities.find((o) => o.id === 'stackernews:1634527'));
   const pageTwo = sn.find((o) => o.url === 'https://stacker.news/items/1629405');
   assert.ok(pageTwo, 'second fixture page is scanned via cursor');
   assert.ok(pageTwo.reasons.some((r) => r.includes('30 issue comments')));
+  const oldSn = sn.find((o) => o.url === 'https://stacker.news/items/1567486');
+  assert.equal(oldSn.amount.value, 320.27);
+  assert.ok(oldSn.reasons.some((r) => r.includes('102 days old and not escrowed')));
+  assert.ok(oldSn.notes.some((n) => n.includes('posted 102 days ago')));
+  assert.ok(oldSn.score < bigSn.score, 'stale promised listings rank below fresh ones');
 });
 
 test('scan filters by amount, top and platform', async () => {
   const { fetchImpl } = fixtureFetch();
   const big = await scan({ fetchImpl, now: NOW, minAmount: 100 });
   assert.ok(big.opportunities.every((o) => o.amount.value >= 100));
-  assert.ok(big.opportunities.length < 49);
+  assert.ok(big.opportunities.length < 51);
 
   const two = await scan({ fetchImpl, now: NOW, top: 2 });
   assert.equal(two.opportunities.length, 2);
@@ -114,12 +122,19 @@ test('scan filters by amount, top and platform', async () => {
   assert.ok(superteamOnly.opportunities.every((o) => o.source === 'superteam'));
 
   const snOnly = await scan({ fetchImpl, now: NOW, platforms: ['stackernews'] });
-  assert.equal(snOnly.opportunities.length, 4);
+  assert.equal(snOnly.opportunities.length, 6);
   assert.ok(snOnly.opportunities.every((o) => o.source === 'stackernews'));
 
   const noSplurt = await scan({ fetchImpl, now: NOW, excludeRepos: ['SPLURT-Station/S.P.L.U.R.T-tg'] });
   assert.ok(noSplurt.opportunities.every((o) => o.repo !== 'SPLURT-Station/S.P.L.U.R.T-tg'));
-  assert.equal(noSplurt.stats.kept, 49 - 5);
+  assert.equal(noSplurt.stats.kept, 51 - 5);
+
+  const byAmount = await scan({ fetchImpl, now: NOW, sortBy: 'amount' });
+  const amounts = byAmount.opportunities.map((o) => o.amount?.value ?? -1);
+  assert.deepEqual(amounts, [...amounts].sort((a, b) => b - a));
+
+  const newest = await scan({ fetchImpl, now: NOW, platforms: ['stackernews'], sortBy: 'newest' });
+  assert.equal(newest.opportunities[0].id, 'stackernews:1634527');
 });
 
 test('scan isolates a failing source and reports it', async () => {

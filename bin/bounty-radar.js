@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { scan, DEFAULT_PLATFORMS, KNOWN_PLATFORMS, resolveToken } from '../src/index.js';
+import { SORT_MODES } from '../src/score.js';
 import { loadState, markNew, remember, pruneSeen, saveState } from '../src/state.js';
 import { renderTable, renderSummary, renderNotes } from '../src/render.js';
 
@@ -22,6 +23,8 @@ Options:
   --state <file>      Remember listings in <file>; mark ones not in the previous scan with *
   --new               Show only listings not present in --state (requires --state)
   --top <n>           Show only the top n results
+  --sort <mode>       Order results by score (default), amount or newest
+  --sn-pages <n>      Stacker News pages of 100 active bounties to scan (default: 5)
   --all               Keep listings whose GitHub issue is closed
   --reasons           Print the scoring reasons under each row
   --notes             Print listing notes (stale/frozen/unknown-escrow warnings)
@@ -32,6 +35,7 @@ Options:
 
 What the score means (0-100, higher = more worth your time):
   base 50, +25 escrowed funds, -15 promised-only payment,
+  -15 listing 90+ days old and not escrowed,
   -40 issue closed, -25 claimed, -35 already assigned, -20 frozen,
   -8 per competing PR (capped at -45), -2 per claimer (capped -15),
   -1 per 3 "trying" users (capped -10), -2 per submission (capped -30),
@@ -48,6 +52,8 @@ function parseArgs(argv) {
     enrich: false,
     minAmount: 0,
     top: 0,
+    sortBy: 'score',
+    snPages: null,
     includeClosed: false,
     reasons: false,
     notes: false,
@@ -73,6 +79,8 @@ function parseArgs(argv) {
       case '--state': opts.state = next(); break;
       case '--new': opts.onlyNew = true; break;
       case '--top': opts.top = Number(next()); break;
+      case '--sort': opts.sortBy = next(); break;
+      case '--sn-pages': opts.snPages = Number(next()); break;
       case '--all': opts.includeClosed = true; break;
       case '--reasons': opts.reasons = true; break;
       case '--notes': opts.notes = true; break;
@@ -86,6 +94,10 @@ function parseArgs(argv) {
   }
   for (const key of ['minAmount', 'top']) {
     if (!Number.isFinite(opts[key]) || opts[key] < 0) throw new Error(`invalid numeric option: ${opts[key]}`);
+  }
+  if (!SORT_MODES.includes(opts.sortBy)) throw new Error(`invalid --sort "${opts.sortBy}" (choose: ${SORT_MODES.join(', ')})`);
+  if (opts.snPages != null && (!Number.isInteger(opts.snPages) || opts.snPages < 1)) {
+    throw new Error(`invalid --sn-pages: ${opts.snPages} (needs a positive integer)`);
   }
   return opts;
 }
@@ -153,6 +165,8 @@ async function main() {
     excludeRepos: opts.excludeRepos,
     includeClosed: opts.includeClosed,
     top: opts.top,
+    sortBy: opts.sortBy,
+    sourceOptions: opts.snPages != null ? { stackernews: { pages: opts.snPages } } : {},
   });
 
   if (opts.onlyNew && !opts.state) throw new Error('--new requires --state <file>');

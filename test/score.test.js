@@ -48,6 +48,16 @@ test('competing PRs and claimers scale and cap', () => {
   assert.equal(many.score, 0, 'penalties cap the score at 0');
 });
 
+test('stale non-escrowed listings are penalised, escrowed ones are not', () => {
+  assert.equal(scoreOpportunity(base({ escrow: 'promised', listedAt: '2026-01-01T00:00:00Z' }), { now: NOW }).score, 20);
+  const stale = scoreOpportunity(base({ escrow: 'unknown', listedAt: '2026-09-01T00:00:00Z' }), { now: NOW });
+  assert.equal(stale.score, 35);
+  assert.ok(stale.reasons.some((r) => r.includes('112 days old and not escrowed')));
+  assert.equal(scoreOpportunity(base({ escrow: 'escrowed', listedAt: '2025-01-01T00:00:00Z' }), { now: NOW }).score, 75);
+  assert.equal(scoreOpportunity(base({ escrow: 'promised', listedAt: '2026-12-01T00:00:00Z' }), { now: NOW }).score, 35);
+  assert.equal(scoreOpportunity(base({ escrow: 'promised' }), { now: NOW }).score, 35, 'missing listedAt is not penalised');
+});
+
 test('repo signals: archived, fork, stub and stale repos', () => {
   const fresh = new Date('2026-12-01T00:00:00Z').toISOString();
   assert.equal(scoreOpportunity(base({ repoMeta: { stars: 500, pushedAt: fresh, archived: false, isFork: true } }), { now: NOW }).score, 40);
@@ -81,4 +91,12 @@ test('scoreAll sorts by score, then amount', () => {
   const ranked = scoreAll([low, highA, highB], { now: NOW });
   assert.deepEqual(ranked.map((o) => o.amount.value), [200, 10, 500]);
   assert.equal(ranked[0].score, 75);
+
+  const byAmount = scoreAll([low, highA, highB], { now: NOW, sortBy: 'amount' });
+  assert.deepEqual(byAmount.map((o) => o.amount.value), [500, 200, 10]);
+
+  const older = base({ escrow: 'escrowed', url: 'https://github.com/acme/lib/issues/2', listedAt: '2026-12-01T00:00:00Z' });
+  const newer = base({ escrow: 'escrowed', url: 'https://github.com/acme/lib/issues/3', listedAt: '2026-12-20T00:00:00Z' });
+  const byNewest = scoreAll([older, newer], { now: NOW, sortBy: 'newest' });
+  assert.deepEqual(byNewest.map((o) => o.url.endsWith('/3')), [true, false]);
 });

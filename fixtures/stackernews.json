@@ -33,22 +33,6 @@
           }
         },
         {
-          "id": "1632866",
-          "title": "🏈 Sunday Leaders Bounty • 2,100 sats",
-          "createdAt": "2026-12-18T10:58:42.017Z",
-          "bounty": 2100,
-          "bountyPaidTo": [
-            1632894
-          ],
-          "ncomments": 25,
-          "sub": {
-            "name": "Stacker_Sports"
-          },
-          "user": {
-            "name": "gsc360"
-          }
-        },
-        {
           "id": "1633870",
           "title": "Stacker Stocks Weekly Close Contest 🟩 or 🟥 - Week #24 Win up to 20k Sats! ⚡️",
           "createdAt": "2026-12-20T10:48:21.119Z",
@@ -63,17 +47,31 @@
           }
         },
         {
-          "id": "1634883",
-          "title": "Why Canada is asking citizens to keep cash on hand",
-          "createdAt": "2026-12-22T04:04:10.207Z",
-          "bounty": null,
+          "id": "1567486",
+          "title": "[Math Puzzle] Does every sequence terminate in a loop?",
+          "createdAt": "2026-09-10T16:18:52.147Z",
+          "bounty": 700000,
           "bountyPaidTo": null,
-          "ncomments": 0,
+          "ncomments": 72,
           "sub": {
-            "name": "AI"
+            "name": "math"
           },
           "user": {
-            "name": "suraz"
+            "name": "SimpleStacker"
+          }
+        },
+        {
+          "id": "1613652",
+          "title": "Bounty: record a full tap-through of our TestFlight app on a physical iPhone",
+          "createdAt": "2026-11-13T06:08:16.580Z",
+          "bounty": 21000,
+          "bountyPaidTo": null,
+          "ncomments": 5,
+          "sub": {
+            "name": "bitcoin"
+          },
+          "user": {
+            "name": "benmuse"
           }
         }
       ]
@@ -88,6 +86,22 @@
           "bounty": 2100,
           "bountyPaidTo": null,
           "ncomments": 30,
+          "sub": {
+            "name": "Stacker_Sports"
+          },
+          "user": {
+            "name": "gsc360"
+          }
+        },
+        {
+          "id": "1632866",
+          "title": "🏈 Sunday Leaders Bounty • 2,100 sats",
+          "createdAt": "2026-12-18T10:58:42.017Z",
+          "bounty": 2100,
+          "bountyPaidTo": [
+            1632894
+          ],
+          "ncomments": 25,
           "sub": {
             "name": "Stacker_Sports"
           },

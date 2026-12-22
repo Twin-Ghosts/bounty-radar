@@ -3,6 +3,8 @@ name: watch
 on:
   schedule:
     - cron: '23,53 * * * *'
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

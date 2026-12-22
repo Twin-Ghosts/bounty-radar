@@ -183,8 +183,12 @@ test('superteam detects region restrictions from listing pages', async () => {
 test('stacker news maps open sats bounties to promised USD listings', () => {
   const raw = readFixture('stackernews.json');
   const { price: btcUsd } = raw;
-  const mapped = raw.pages[0].items.map((item) => mapStackerNewsItem(item, { btcUsd })).filter(Boolean);
-  assert.equal(mapped.length, 3, 'awarded and bountyless posts are dropped');
+  const now = new Date('2026-12-22T00:00:00Z');
+  const mapped = raw.pages
+    .flatMap((p) => p.items)
+    .map((item) => mapStackerNewsItem(item, { btcUsd, now }))
+    .filter(Boolean);
+  assert.equal(mapped.length, 6, 'awarded and bountyless posts are dropped');
 
   const big = mapped.find((o) => o.id === 'stackernews:1634527');
   assert.equal(big.source, 'stackernews');
@@ -196,9 +200,15 @@ test('stacker news maps open sats bounties to promised USD listings', () => {
   assert.equal(big.competition.comments, 4);
   assert.equal(big.deadline, null);
   assert.equal(big.repo, null);
+  assert.equal(big.listedAt, '2026-12-21T16:41:54.406Z');
   assert.ok(big.notes.some((n) => n.includes('only when awarding it')));
   assert.ok(big.notes.some((n) => n.includes('250,000 sats ≈ $114.38 at BTC $')));
   assert.ok(big.notes.some((n) => n.includes('posted in ~AI')));
+  assert.ok(!big.notes.some((n) => n.includes('days ago')), 'fresh bounties get no age warning');
+
+  const old = mapped.find((o) => o.id === 'stackernews:1567486');
+  assert.equal(old.amount.value, 320.27);
+  assert.ok(old.notes.some((n) => n.includes('posted 102 days ago')));
 
   assert.equal(mapStackerNewsItem(null), null);
   assert.equal(mapStackerNewsItem({ id: '1', title: 'no bounty', ncomments: 0 }), null);
@@ -210,15 +220,17 @@ test('stacker news maps open sats bounties to promised USD listings', () => {
   assert.equal(satsToUsd(1000, null), null);
 });
 
-test('stacker news walks cursors, tolerates a failing price query and surfaces graphql errors', async () => {
+test('stacker news queries active bounties natively, walks cursors and tolerates a failing price query', async () => {
   const raw = readFixture('stackernews.json');
   const calls = [];
+  const queries = [];
   const fetchImpl = async (url, init) => {
     const body = JSON.parse(init.body);
     if (String(body.query).includes('price(')) {
       calls.push('price');
       return { ok: false, status: 503, statusText: 'Unavailable', json: async () => ({}) };
     }
+    queries.push(String(body.query));
     const cursor = body.variables?.cursor ?? null;
     calls.push(`items:${cursor}`);
     let next = null;
@@ -230,9 +242,17 @@ test('stacker news walks cursors, tolerates a failing price query and surfaces g
     return { ok: true, status: 200, statusText: 'OK', json: async () => ({ data: { items: { cursor: next?.cursor ?? null, items: next?.items ?? [] } } }) };
   };
   const opps = await fetchStackerNews({ fetchImpl });
-  assert.equal(opps.length, 4);
+  assert.equal(opps.length, 6);
   assert.ok(opps.every((o) => o.amount === null), 'price failure downgrades amounts instead of aborting');
   assert.deepEqual(calls.filter((c) => c.startsWith('items:')), ['items:null', 'items:cursor-page-1']);
+  assert.ok(queries.every((q) => q.includes('type: "bounties_active"') && q.includes('sort: "new"')));
+
+  const firstPageOnly = await fetchStackerNews({
+    fetchImpl,
+    pages: 1,
+    now: new Date('2026-12-22T00:00:00Z'),
+  });
+  assert.equal(firstPageOnly.length, 5, 'pages option caps pagination');
 
   await assert.rejects(
     () => fetchStackerNews({

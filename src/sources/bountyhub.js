@@ -38,6 +38,7 @@ export function mapBountyHubBounty(item) {
     frozen: item.isFrozen,
     issueState: (item.issueState ?? 'unknown').toLowerCase(),
     createdAt: item.githubCreatedAt ?? item.createdAt ?? null,
+    listedAt: item.createdAt ?? null,
     updatedAt: item.updatedAt ?? null,
     notes,
   });

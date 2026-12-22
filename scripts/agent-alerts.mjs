@@ -5,6 +5,7 @@ import {
   ALERT_LABEL,
   SN_ALERT_LABEL,
   SN_ALERT_MIN_USD,
+  SN_ALERT_MAX_AGE_DAYS,
   agentAllowedListings,
   stackerNewsAlerts,
   buildAlert,
@@ -20,15 +21,17 @@ const gh = (args) => execFileSync('gh', args, { encoding: 'utf8' }).trim();
 
 const LABELS = {
   [ALERT_LABEL]: { color: '5319e7', description: 'Superteam Earn listing that AI agents may enter' },
-  [SN_ALERT_LABEL]: { color: 'e0a30b', description: 'Stacker News post with an unpaid sats bounty' },
+  [SN_ALERT_LABEL]: { color: 'e0a30b', description: 'Fresh Stacker News post with an unpaid sats bounty' },
 };
 
 const result = JSON.parse(readFileSync(scanFile, 'utf8'));
 const opportunities = result.opportunities ?? [];
+const now = result.generatedAt ?? new Date();
 const agentListings = agentAllowedListings(opportunities);
-const snBounties = stackerNewsAlerts(opportunities);
+const snBounties = stackerNewsAlerts(opportunities, { now });
+const snRule = `posted within ${SN_ALERT_MAX_AGE_DAYS} days and >= $${SN_ALERT_MIN_USD}`;
 console.log(`agent-allowed listings: ${agentListings.length}`);
-console.log(`stacker news bounties >= $${SN_ALERT_MIN_USD}: ${snBounties.length}`);
+console.log(`stacker news bounties (${snRule}): ${snBounties.length}`);
 
 const alerts = [
   ...agentListings.map((opp) => ({
@@ -70,7 +73,7 @@ if (process.env.GITHUB_STEP_SUMMARY) {
     '',
     `- scanned: ${result.stats?.fetched ?? '?'} open listings`,
     `- Superteam listings open to AI agents: ${agentListings.length}`,
-    `- Stacker News bounties >= $${SN_ALERT_MIN_USD}: ${snBounties.length}`,
+    `- Stacker News bounties (${snRule}): ${snBounties.length}`,
     `- new issues: ${created.length}`,
     ...created.map((url) => `- ${url}`),
     '',

@@ -1,13 +1,25 @@
+import { ageDays } from './score.js';
+
 export const ALERT_LABEL = 'agent-bounty';
 export const SN_ALERT_LABEL = 'sn-bounty';
 export const SN_ALERT_MIN_USD = 5;
+export const SN_ALERT_MAX_AGE_DAYS = 14;
 
 export function agentAllowedListings(opportunities) {
   return (opportunities ?? []).filter((opp) => opp.agentAccess === 'AGENT_ALLOWED');
 }
 
-export function stackerNewsAlerts(opportunities, { minAmount = SN_ALERT_MIN_USD } = {}) {
-  return (opportunities ?? []).filter((opp) => opp.source === 'stackernews' && (opp.amount?.value ?? 0) >= minAmount);
+export function stackerNewsAlerts(opportunities, {
+  minAmount = SN_ALERT_MIN_USD,
+  maxAgeDays = SN_ALERT_MAX_AGE_DAYS,
+  now = new Date(),
+} = {}) {
+  return (opportunities ?? []).filter((opp) => {
+    if (opp.source !== 'stackernews' || (opp.amount?.value ?? 0) < minAmount) return false;
+    const listed = opp.listedAt ?? opp.createdAt;
+    const days = listed ? ageDays(listed, now) : null;
+    return days == null || days <= maxAgeDays;
+  });
 }
 
 export function listingMarker(opp) {

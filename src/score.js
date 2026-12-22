@@ -6,8 +6,9 @@ export function clamp(n, lo, hi) {
 
 export function ageDays(iso, now = new Date()) {
   const t = Date.parse(iso);
-  if (!Number.isFinite(t)) return null;
-  return Math.max(0, (now.getTime() - t) / DAY_MS);
+  const nowMs = now instanceof Date ? now.getTime() : Date.parse(now);
+  if (!Number.isFinite(t) || !Number.isFinite(nowMs)) return null;
+  return Math.max(0, (nowMs - t) / DAY_MS);
 }
 
 export function scoreOpportunity(opp, { now = new Date() } = {}) {
@@ -21,6 +22,11 @@ export function scoreOpportunity(opp, { now = new Date() } = {}) {
 
   if (opp.escrow === 'escrowed') add(25, 'funds escrowed');
   else if (opp.escrow === 'promised') add(-15, 'payment only promised');
+
+  const listedDays = opp.listedAt ? ageDays(opp.listedAt, now) : null;
+  if (listedDays != null && listedDays > 90 && opp.escrow !== 'escrowed') {
+    add(-15, `listing is ${Math.round(listedDays)} days old and not escrowed`);
+  }
 
   if (opp.frozen) add(-20, 'bounty frozen');
   if (opp.claimed) add(-25, 'bounty marked claimed');
@@ -64,13 +70,32 @@ export function scoreOpportunity(opp, { now = new Date() } = {}) {
   return { score: clamp(Math.round(score), 0, 100), reasons };
 }
 
+export const SORT_MODES = ['score', 'amount', 'newest'];
+
+function listedTime(opp) {
+  const t = Date.parse(opp.listedAt ?? '');
+  return Number.isFinite(t) ? t : 0;
+}
+
+export function sortRanked(list, sortBy = 'score') {
+  const copy = [...list];
+  const byUrl = (a, b) => String(a.url).localeCompare(String(b.url));
+  if (sortBy === 'amount') {
+    return copy.sort((a, b) => (b.amount?.value ?? -1) - (a.amount?.value ?? -1) || b.score - a.score || byUrl(a, b));
+  }
+  if (sortBy === 'newest') {
+    return copy.sort((a, b) => listedTime(b) - listedTime(a) || b.score - a.score || byUrl(a, b));
+  }
+  return copy.sort((a, b) => b.score - a.score
+    || (b.amount?.value ?? 0) - (a.amount?.value ?? 0)
+    || byUrl(a, b));
+}
+
 export function scoreAll(opportunities, options = {}) {
-  return opportunities
-    .map((opp) => {
-      const { score, reasons } = scoreOpportunity(opp, options);
-      return { ...opp, score, reasons };
-    })
-    .sort((a, b) => b.score - a.score
-      || (b.amount?.value ?? 0) - (a.amount?.value ?? 0)
-      || String(a.url).localeCompare(String(b.url)));
+  const { sortBy = 'score', ...scoring } = options;
+  const scored = opportunities.map((opp) => {
+    const { score, reasons } = scoreOpportunity(opp, scoring);
+    return { ...opp, score, reasons };
+  });
+  return sortRanked(scored, sortBy);
 }

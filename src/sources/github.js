@@ -33,6 +33,7 @@ export function mapGitHubIssue(item) {
     issueState: (item.state ?? 'unknown').toLowerCase(),
     competition: { comments: item.comments ?? null },
     createdAt: item.created_at ?? null,
+    listedAt: item.created_at ?? null,
     updatedAt: item.updated_at ?? null,
     notes,
   });

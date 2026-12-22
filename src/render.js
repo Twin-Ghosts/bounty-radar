@@ -96,7 +96,7 @@ export function renderSummary(result) {
   lines.push(`bounty-radar @ ${result.generatedAt} — kept ${result.stats.kept} of ${result.stats.fetched} open listings${newPart}`);
   if (typeof result.stats.new === 'number') lines.push('* = not present in the previous --state scan');
   for (const err of result.errors) lines.push(`warning [${err.platform}]: ${err.message}`);
-  lines.push('score: base 50; +25 escrowed; -15 promised; -40 issue closed; -25 claimed; -35 assigned; -20 frozen; -45..0 competing PRs; -15..0 claimers/trying; -30..0 submissions; -10 human-only; -10 region-locked; -30 archived; -10 stub repo; -15 stale repo');
+  lines.push('score: base 50; +25 escrowed; -15 promised; -15 stale listing (non-escrowed, 90+ days); -40 issue closed; -25 claimed; -35 assigned; -20 frozen; -45..0 competing PRs; -15..0 claimers/trying; -30..0 submissions; -10 human-only; -10 region-locked; -30 archived; -10 stub repo; -15 stale repo');
   return lines.join('\n');
 }
 

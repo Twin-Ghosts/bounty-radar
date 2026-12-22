@@ -24,6 +24,7 @@ export function mapOpireReward(reward) {
       trying: Array.isArray(reward.tryingUsers) ? reward.tryingUsers.length : 0,
     },
     createdAt: toIso(reward.createdAt),
+    listedAt: toIso(reward.createdAt),
     notes: ['opire: funds are not verifiably escrowed; payout happens after the PR is accepted'],
   });
 }
