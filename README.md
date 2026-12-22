@@ -13,24 +13,25 @@ transparent score so you can skip the noise in seconds.
 SCORE  AMOUNT   ESCROW    COMPETITION      TARGET                 SOURCE     TITLE
 -----  -------  --------  ---------------  ---------------------  ---------  -------------------------------
  49    $15,999  escrowed  prs:2            microg/GmsCore#2994    bountyhub  [BOUNTY] RCS Support [14999$]
- 35    $1,000   unknown   subs:0           earn.superteam.fun     superteam  Superteam UK Internships with Startups
- 31    $300     unknown   subs:2           earn.superteam.fun     superteam  Write a Twitter thread on MeteoraMY LP ...
  26    $300     escrowed  prs:12           microg/GmsCore#1272    bountyhub  Implementation of Nearby Share
+ 25    $1,000   unknown   subs:0           earn.superteam.fun     superteam  Superteam UK Internships with Startups
  23    $150     escrowed  prs:19           microg/GmsCore#580     bountyhub  What's the status on Google Cast ...
+ 21    $300     unknown   subs:2           earn.superteam.fun     superteam  Write a Twitter thread on MeteoraMY LP ...
  20    $2,340   escrowed  prs:26           microg/GmsCore#2843    bountyhub  [BOUNTY] WearOS Support
   8    $160     escrowed  prs:17           gqrx-sdr/gqrx#1445     bountyhub  SoapyRemote device frequently crashes ...
+  5    $500     unknown   subs:52          earn.superteam.fun     superteam  Build an Autonomous Capital Agent on Solana ...
   0    $2,434   unknown   prs:6            kistek/boss-demo#3     boss       Demo GitHub Issue with Bounty
   0    $1,050   unknown   prs:19           jbilcke-hf/clapper#5   boss       Improve ComfyUI integration
 ```
 
 Sample run: `bounty-radar --enrich --reasons --no-color --min 1 --exclude SPLURT-Station/S.P.L.U.R.T-tg`
 on 2026-12-22. Of 45 listings that the platforms report as open, 16 were already closed on
-GitHub or filtered out; of the 29 survivors, 12 scored above 0 and only 6 reached 20.
-Only one listing is both escrowed and lightly contested — a $15,999 Android project with
-2 competing PRs. Every BOSS.dev listing scored 0 (stale, 5–60 competing PRs), every
-Superteam listing is flagged `HUMAN_ONLY`, and the two Superteam entries near the top
-have 0 and 2 submissions. Submissions that allow AI agents are tracked via the
-`agentAccess` field, and none were open on this run.
+GitHub or filtered out; of the 29 survivors, only 6 reached 20. Only one listing is both
+escrowed and lightly contested — a $15,999 Android project with 2 competing PRs. Every
+BOSS.dev listing scored 0 (stale, 5–60 competing PRs), every Superteam listing is flagged
+`HUMAN_ONLY`, and the two Superteam entries near the top are region-locked (United
+Kingdom, Malaysia) with 0 and 2 submissions. Submissions that allow AI agents are tracked
+via the `agentAccess` field, and none were open on this run.
 
 ## What it does
 
