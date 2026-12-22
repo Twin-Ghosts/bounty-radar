@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { scan, DEFAULT_PLATFORMS, KNOWN_PLATFORMS, resolveToken } from '../src/index.js';
+import { loadState, markNew, remember, pruneSeen, saveState } from '../src/state.js';
 import { renderTable, renderSummary, renderNotes } from '../src/render.js';
 
 const HELP = `bounty-radar — rank public open-source bounties by how winnable they actually are
@@ -18,6 +19,8 @@ Options:
                       Needs GH_TOKEN or GITHUB_TOKEN (tip: export GH_TOKEN=$(gh auth token))
   --min <usd>         Drop listings below this amount
   --exclude <repos>   Comma-separated owner/repo list to drop (e.g. aggregator bots)
+  --state <file>      Remember listings in <file>; mark ones not in the previous scan with *
+  --new               Show only listings not present in --state (requires --state)
   --top <n>           Show only the top n results
   --all               Keep listings whose GitHub issue is closed
   --reasons           Print the scoring reasons under each row
@@ -39,6 +42,8 @@ function parseArgs(argv) {
   const opts = {
     platforms: null,
     excludeRepos: [],
+    state: null,
+    onlyNew: false,
     enrich: false,
     minAmount: 0,
     top: 0,
@@ -64,6 +69,8 @@ function parseArgs(argv) {
       case '--enrich': opts.enrich = true; break;
       case '--min': opts.minAmount = Number(next()); break;
       case '--exclude': opts.excludeRepos = next().split(',').map((s) => s.trim()).filter(Boolean); break;
+      case '--state': opts.state = next(); break;
+      case '--new': opts.onlyNew = true; break;
       case '--top': opts.top = Number(next()); break;
       case '--all': opts.includeClosed = true; break;
       case '--reasons': opts.reasons = true; break;
@@ -113,7 +120,7 @@ async function main() {
     fetchImpl = fixtureFetch(fixture);
   }
 
-  const result = await scan({
+  let result = await scan({
     platforms: opts.platforms ?? DEFAULT_PLATFORMS,
     enrich: opts.enrich,
     token: resolveToken(),
@@ -123,6 +130,18 @@ async function main() {
     includeClosed: opts.includeClosed,
     top: opts.top,
   });
+
+  if (opts.onlyNew && !opts.state) throw new Error('--new requires --state <file>');
+  if (opts.state) {
+    const state = await loadState(opts.state);
+    let opps = markNew(result.opportunities, state);
+    const newCount = opps.filter((o) => o.isNew).length;
+    if (opts.onlyNew) opps = opps.filter((o) => o.isNew);
+    result = { ...result, opportunities: opps, stats: { ...result.stats, kept: opps.length, new: newCount } };
+    remember(opps, state, result.generatedAt);
+    pruneSeen(state, new Date(result.generatedAt));
+    await saveState(opts.state, state);
+  }
 
   if (opts.json) {
     process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);

@@ -71,6 +71,8 @@ Usage:
                       repo liveness). Needs GH_TOKEN or GITHUB_TOKEN
   --min <usd>         Drop listings below this amount
   --exclude <repos>   Comma-separated owner/repo list to drop (e.g. aggregator bots)
+  --state <file>      Remember listings in <file>; mark ones not in the previous scan with *
+  --new               Show only listings not present in --state (requires --state)
   --top <n>           Show only the top n results
   --all               Keep listings whose GitHub issue is closed
   --reasons           Print the scoring reasons under each row
@@ -81,6 +83,20 @@ Usage:
 
 By default completed bounties (`solved`, `retracted`, `deleted`) are dropped, and so are
 listings whose live GitHub issue is closed; pass `--all` to keep those.
+
+### Watching for fresh listings
+
+The only winnable bounties are the ones posted minutes ago, so run the radar on a timer
+and let `--state` tell you what is actually new:
+
+```bash
+node bin/bounty-radar.js --state state.json --reasons          # first run: all rows marked *
+node bin/bounty-radar.js --state state.json --reasons --new    # later runs: only unseen listings
+```
+
+`state.json` stores each listing's first-seen time (entries older than 60 days are pruned),
+and `--json` includes `isNew` plus `stats.new`. A cron job or a `sleep` loop around the
+`--new` form is enough to catch listings within minutes of them going live.
 
 ## Scoring
 
@@ -182,13 +198,13 @@ for (const opp of result.opportunities) {
 ## Development
 
 ```bash
-node --test        # 35 tests, node:test, no dependencies, network mocked via fixtures
+node --test        # 41 tests, node:test, no dependencies, network mocked via fixtures
 node bin/bounty-radar.js --fixture fixtures/combined.json --no-color --reasons   # offline demo
 ```
 
 Layout: `bin/` CLI, `src/sources/` platform adapters, `src/enrich.js` live GitHub checks,
-`src/score.js` scoring, `src/render.js` table output, `fixtures/` trimmed real API
-responses used by the tests.
+`src/score.js` scoring, `src/state.js` first-seen tracking, `src/render.js` table output,
+`fixtures/` trimmed real API responses used by the tests.
 
 ## License
 

@@ -1,3 +1,4 @@
 node_modules/
 scan-output.txt
+state.json
 *.log

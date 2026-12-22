@@ -50,8 +50,10 @@ function targetLabel(opp) {
 export function renderTable(opportunities, { color = true, reasons = false, titleWidth = 64 } = {}) {
   if (!opportunities.length) return 'No matching bounties.';
 
+  const anyNew = opportunities.some((opp) => opp.isNew === true);
   const rows = opportunities.map((opp) => ({
-    score: String(opp.score).padStart(3),
+    score: `${anyNew ? (opp.isNew ? '*' : ' ') : ''}${String(opp.score).padStart(3)}`,
+    scoreNum: opp.score,
     amount: formatAmount(opp.amount),
     escrow: opp.escrow,
     competition: competitionLabel(opp),
@@ -78,7 +80,7 @@ export function renderTable(opportunities, { color = true, reasons = false, titl
   for (const r of rows) {
     const cells = cols.map(([, get], i) => {
       const cell = get(r).padEnd(widths[i]);
-      return i === 0 ? paint(cell, scoreColor(Number(r.score)), color) : cell;
+      return i === 0 ? paint(cell, scoreColor(r.scoreNum), color) : cell;
     });
     lines.push(cells.join('  '));
     if (reasons && r.reasons.length) {
@@ -90,7 +92,9 @@ export function renderTable(opportunities, { color = true, reasons = false, titl
 
 export function renderSummary(result) {
   const lines = [];
-  lines.push(`bounty-radar @ ${result.generatedAt} — kept ${result.stats.kept} of ${result.stats.fetched} open listings`);
+  const newPart = typeof result.stats.new === 'number' ? ` (${result.stats.new} new)` : '';
+  lines.push(`bounty-radar @ ${result.generatedAt} — kept ${result.stats.kept} of ${result.stats.fetched} open listings${newPart}`);
+  if (typeof result.stats.new === 'number') lines.push('* = not present in the previous --state scan');
   for (const err of result.errors) lines.push(`warning [${err.platform}]: ${err.message}`);
   lines.push('score: base 50; +25 escrowed; -15 promised; -40 issue closed; -25 claimed; -35 assigned; -20 frozen; -45..0 competing PRs; -15..0 claimers/trying; -30..0 submissions; -10 human-only; -30 archived; -10 stub repo; -15 stale repo');
   return lines.join('\n');
