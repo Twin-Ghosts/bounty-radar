@@ -1,0 +1,113 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { scan, resolveToken } from '../src/index.js';
+import { renderTable, renderSummary, renderNotes, formatAmount, truncate } from '../src/render.js';
+
+const readFixture = (name) => JSON.parse(readFileSync(new URL(`../fixtures/${name}`, import.meta.url), 'utf8'));
+
+function fixtureFetch() {
+  const opire = readFixture('opire.json');
+  const bountyhub = { data: readFixture('bountyhub.json').data, hasNextPage: false };
+  const fetchImpl = async (url) => {
+    if (url.includes('api.opire.dev/rewards')) return { ok: true, status: 200, statusText: 'OK', json: async () => opire };
+    if (url.includes('api.bountyhub.dev/api/bounties')) return { ok: true, status: 200, statusText: 'OK', json: async () => bountyhub };
+    return { ok: false, status: 500, statusText: 'boom', json: async () => ({}) };
+  };
+  return { fetchImpl, opire, bountyhub };
+}
+
+const NOW = new Date('2026-12-22T00:00:00Z');
+
+test('scan ranks both platforms and prefers escrowed listings', async () => {
+  const { fetchImpl } = fixtureFetch();
+  const result = await scan({ fetchImpl, now: NOW });
+  assert.equal(result.errors.length, 0);
+  assert.equal(result.stats.fetched, 28);
+  assert.equal(result.stats.kept, 28);
+
+  const scores = result.opportunities.map((o) => o.score);
+  assert.deepEqual(scores, [...scores].sort((a, b) => b - a));
+
+  const top = result.opportunities[0];
+  assert.equal(top.escrow, 'escrowed');
+  assert.equal(top.source, 'bountyhub');
+
+  const gqrx = result.opportunities.find((o) => o.repo === 'gqrx-sdr/gqrx');
+  assert.ok(gqrx.reasons.some((r) => r.includes('frozen')));
+});
+
+test('scan filters by amount, top and platform', async () => {
+  const { fetchImpl } = fixtureFetch();
+  const big = await scan({ fetchImpl, now: NOW, minAmount: 100 });
+  assert.ok(big.opportunities.every((o) => o.amount.value >= 100));
+  assert.ok(big.opportunities.length < 28);
+
+  const two = await scan({ fetchImpl, now: NOW, top: 2 });
+  assert.equal(two.opportunities.length, 2);
+  assert.equal(two.stats.kept, 2);
+
+  const opireOnly = await scan({ fetchImpl, now: NOW, platforms: ['opire'] });
+  assert.equal(opireOnly.opportunities.length, 6);
+  assert.ok(opireOnly.opportunities.every((o) => o.source === 'opire'));
+});
+
+test('scan isolates a failing source and reports it', async () => {
+  const { fetchImpl } = fixtureFetch();
+  const failing = async (url) => {
+    if (url.includes('opire')) return { ok: false, status: 503, statusText: 'Unavailable', json: async () => ({}) };
+    return fetchImpl(url);
+  };
+  const result = await scan({ fetchImpl: failing, now: NOW, platforms: ['opire', 'bountyhub'] });
+  assert.equal(result.opportunities.length, 22);
+  assert.equal(result.errors.length, 1);
+  assert.equal(result.errors[0].platform, 'opire');
+});
+
+test('scan reports unknown platforms and missing enrich token', async () => {
+  const { fetchImpl } = fixtureFetch();
+  const result = await scan({ fetchImpl, now: NOW, platforms: ['bountyhub', 'nope'], enrich: true, token: null });
+  assert.equal(result.opportunities.length, 22);
+  assert.deepEqual(result.errors.map((e) => e.platform), ['nope', 'enrich']);
+  assert.match(result.errors[0].message, /unknown platform/);
+});
+
+test('resolveToken prefers GH_TOKEN', () => {
+  assert.equal(resolveToken({ GH_TOKEN: 'a', GITHUB_TOKEN: 'b' }), 'a');
+  assert.equal(resolveToken({ GITHUB_TOKEN: 'b' }), 'b');
+  assert.equal(resolveToken({}), null);
+});
+
+test('renderTable prints a readable table and honours flags', async () => {
+  const { fetchImpl } = fixtureFetch();
+  const result = await scan({ fetchImpl, now: NOW, top: 3 });
+  const table = renderTable(result.opportunities, { color: false, reasons: true });
+  assert.match(table, /SCORE\s+AMOUNT\s+ESCROW/);
+  assert.match(table, /why: /);
+  assert.ok(table.split('\n').length >= 5);
+
+  const plain = renderTable(result.opportunities, { color: false });
+  assert.ok(!plain.includes('\x1b['));
+
+  const colored = renderTable(result.opportunities, { color: true });
+  assert.ok(colored.includes('\x1b['));
+
+  assert.equal(renderTable([]), 'No matching bounties.');
+});
+
+test('renderSummary and renderNotes surface warnings', async () => {
+  const { fetchImpl } = fixtureFetch();
+  const result = await scan({ fetchImpl, now: NOW, platforms: ['orire'] });
+  const summary = renderSummary(result);
+  assert.match(summary, /kept 0 of 0/);
+  assert.match(summary, /warning \[orire\]/);
+  assert.match(renderNotes(result.opportunities), /^$/);
+});
+
+test('formatAmount and truncate helpers', () => {
+  assert.equal(formatAmount({ value: 15999, currency: 'USD' }), '$15,999');
+  assert.equal(formatAmount({ value: 12.5, currency: 'EUR' }), 'EUR 12.5');
+  assert.equal(formatAmount(null), '-');
+  assert.equal(truncate('hello world', 8), 'hello w…');
+  assert.equal(truncate('short', 8), 'short');
+});

@@ -1,0 +1,171 @@
+# bounty-radar
+
+Rank public open-source cash bounties by how *winnable* they actually are.
+
+Bounty boards in 2026 are a flood: within days of a listing going live, an "easy" $10 task
+collects 20–90 AI-generated pull requests, and a large share of listings that claim to be
+open are dead — the GitHub issue was closed weeks ago, the bounty was frozen, the repo is a
+zero-star stub, or the payment is merely *promised* rather than escrowed. `bounty-radar`
+pulls the public feeds, checks every listing against live GitHub data, and prints one
+transparent score so you can skip the noise in seconds.
+
+```
+SCORE  AMOUNT   ESCROW    COMPETITION  TARGET                          SOURCE     TITLE
+-----  -------  --------  -----------  ------------------------------  ---------  -----------------------------
+ 49    $15,999  escrowed  prs:2        microg/GmsCore#2994             bountyhub  [BOUNTY] RCS Support
+ 26    $300     escrowed  prs:12       microg/GmsCore#1272             bountyhub  Implementation of Nearby Share
+ 23    $150     escrowed  prs:19       microg/GmsCore#580              bountyhub  What's the status on Google Cast ...
+ 20    $2,340   escrowed  prs:26       microg/GmsCore#2843             bountyhub  [BOUNTY] WearOS Support
+  0    $10      promised  prs:44       Emmanuel-Ugochukwu1/...core#3   bountyhub  test: add test fixtures ...
+  0    $10      promised  prs:24       romankurnovskii/etemaro#342     bountyhub  feat(web): modernize Web GUI ...
+  0    $10      promised  prs:31       sharmiaalono/go-github#5        bountyhub  Fix pagination inconsistency ...
+```
+
+Sample run: `bounty-radar --enrich --reasons --no-color` on 2026-12-22.
+Of 28 listings that the platforms report as open, 12 were already closed on GitHub. Of the
+16 survivors, only one scored above 30 — a $15,999 Android project with 703 comments.
+
+## What it does
+
+1. **Fetches** open listings from [Opire](https://opire.dev) and
+   [BountyHub](https://bountyhub.dev), and optionally from GitHub issue search
+   (`--github`).
+2. **Normalises** them into one schema: amount, escrow status, assignment, claimed/frozen
+   flags, claimer/trying counts, issue state.
+3. **Verifies against GitHub** (`--enrich`): replaces the platform's cached issue state
+   with the live one, counts competing pull requests linked to the issue, updates the
+   comment count, and pulls repo signals (stars, last push, archived, fork).
+4. **Scores** each listing 0–100 with fixed, printed rules and explains every point.
+
+## Install & run
+
+Requires Node.js 20+ and has **zero runtime dependencies**.
+
+```bash
+git clone https://github.com/Twin-Ghosts/bounty-radar.git
+cd bounty-radar
+node bin/bounty-radar.js                  # basic table (Opire + BountyHub)
+node bin/bounty-radar.js --enrich --reasons
+```
+
+`--enrich` (and `--github`) need a GitHub token. If you use the GitHub CLI, reuse its
+token: `export GH_TOKEN=$(gh auth token)` (PowerShell: `$env:GH_TOKEN = gh auth token`).
+
+```
+Usage:
+  bounty-radar [options]
+
+  --platform <list>   Comma-separated sources: opire, bountyhub, github (default: opire,bountyhub)
+  --github            Shorthand for --platform opire,bountyhub,github (needs a token)
+  --enrich            Check each listing against live GitHub data (issue state, linked PRs,
+                      repo liveness). Needs GH_TOKEN or GITHUB_TOKEN
+  --min <usd>         Drop listings below this amount
+  --top <n>           Show only the top n results
+  --all               Keep listings whose GitHub issue is closed
+  --reasons           Print the scoring reasons under each row
+  --notes             Print per-listing notes (stale / frozen / promised-only warnings)
+  --json              Print the full result as JSON
+  --no-color          Disable ANSI colors
+```
+
+By default completed bounties (`solved`, `retracted`, `deleted`) are dropped, and so are
+listings whose live GitHub issue is closed; pass `--all` to keep those.
+
+## Scoring
+
+Higher = more worth your time. Base score is 50.
+
+| Signal | Delta | Why |
+| --- | --- | --- |
+| Funds escrowed (BountyHub `PAID`) | +25 | payout does not depend on the issuer's mood |
+| Payment only promised (BountyHub `PROMISED`) | −15 | issuer may never pay |
+| GitHub issue closed | −40 | listing is stale |
+| Issue state unknown | −5 | not verified |
+| Bounty marked claimed | −25 | someone is already on it |
+| Exclusive assignment taken | −35 | it is not yours to take |
+| Bounty frozen | −20 | the platform has paused it |
+| Each linked PR | −8, capped at −45 | this is the swarm |
+| Each claimer (Opire) | −2, capped at −15 | |
+| Each 3 "trying" users (Opire) | −1, capped at −10 | |
+| 10+ issue comments | −1 per 10, capped at −10 | noise / long thread |
+| Repo archived | −30 | no merges will happen |
+| Repo < 5 stars | −10 | usually a stub or a farm |
+| Repo is a fork | −10 | |
+| No pushes for 180+ days | −15 | abandoned |
+
+Every delta is printed as a reason (`--reasons`, or always in `--json`), so the score is
+fully auditable.
+
+## JSON output
+
+`--json` prints the full, stable shape — handy for bots, dashboards, or your own filters:
+
+```json
+{
+  "generatedAt": "2026-12-22T03:01:57.700Z",
+  "opportunities": [
+    {
+      "source": "bountyhub",
+      "title": "[BOUNTY] RCS Support [14999$]",
+      "url": "https://github.com/microg/GmsCore/issues/2994",
+      "repo": "microg/GmsCore",
+      "issueNumber": 2994,
+      "amount": { "value": 15999, "currency": "USD" },
+      "escrow": "escrowed",
+      "assignment": "open",
+      "assignee": null,
+      "claimed": false,
+      "frozen": false,
+      "issueState": "open",
+      "competition": { "claimers": null, "trying": null, "comments": 703, "linkedPRs": 2 },
+      "repoMeta": { "stars": 15852, "pushedAt": "2026-12-21T14:57:59Z", "archived": false, "isFork": false },
+      "score": 49,
+      "reasons": ["funds escrowed (+25)", "2 competing PRs (-16)", "703 issue comments (-10)"]
+    }
+  ],
+  "errors": [],
+  "stats": { "fetched": 28, "kept": 16 }
+}
+```
+
+## Library use
+
+```js
+import { scan } from 'bounty-radar';
+
+const result = await scan({ enrich: true, token: process.env.GH_TOKEN, minAmount: 50 });
+for (const opp of result.opportunities) {
+  console.log(opp.score, opp.amount?.value, opp.url);
+}
+```
+
+## Sources & limitations
+
+- **Opire** — public JSON feed (`api.opire.dev/rewards`). Opire does not expose escrow
+  status, so rewards are marked `unknown` and carry a note.
+- **BountyHub** — public JSON feed (`api.bountyhub.dev/api/bounties`), capped at 100
+  listings per request; a truncated list is flagged in notes.
+- **GitHub** (`--github`) — two issue searches (`label:bounty`, `"bounty" in:title`).
+  Reward terms and amounts there are parsed from text and are unverified by design.
+- The score is a heuristic priority signal, not a guarantee. Always open the issue and
+  read the terms before writing code.
+- `linkedPRs` counts pull requests that cross-reference the issue (open and closed), so it
+  is a competition proxy, not a live count of open PRs.
+- BOSS.dev is not supported yet: it has no public JSON feed.
+- GitHub API rate limits apply to `--enrich`: 60 requests/hour unauthenticated (too low for
+  a full run) or 5,000/hour with a token. One issue, one timeline and one repo request per
+  listing (repo data is cached per repo).
+
+## Development
+
+```bash
+node --test        # 30 tests, node:test, no dependencies, network mocked via fixtures
+```
+
+Layout: `bin/` CLI, `src/sources/` platform adapters, `src/enrich.js` live GitHub checks,
+`src/score.js` scoring, `src/render.js` table output, `fixtures/` trimmed real API
+responses used by the tests.
+
+## License
+
+MIT

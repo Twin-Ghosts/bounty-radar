@@ -1,0 +1,100 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { mapOpireReward } from '../src/sources/opire.js';
+import { mapBountyHubBounty } from '../src/sources/bountyhub.js';
+import { mapGitHubIssue } from '../src/sources/github.js';
+
+const readFixture = (name) => JSON.parse(readFileSync(new URL(`../fixtures/${name}`, import.meta.url), 'utf8'));
+
+test('opire fixture maps amounts, refs, and competition counts', () => {
+  const raw = readFixture('opire.json');
+  const mapped = raw.map(mapOpireReward).filter(Boolean);
+  assert.equal(mapped.length, raw.length);
+
+  const agent402 = mapped.find((o) => o.url.endsWith('/issues/26'));
+  assert.equal(agent402.repo, 'agent402-dev/agent402-toolkit');
+  assert.equal(agent402.issueNumber, 26);
+  assert.equal(agent402.amount.value, 100);
+  assert.equal(agent402.amount.currency, 'USD');
+  assert.equal(agent402.competition.claimers, 23);
+  assert.equal(agent402.competition.trying, 37);
+  assert.equal(agent402.escrow, 'unknown');
+  assert.ok(agent402.notes.some((n) => n.includes('not verifiably escrowed')));
+});
+
+test('opire maps non-USD cents without inventing a dollar value', () => {
+  const opp = mapOpireReward({
+    id: 'x',
+    title: 't',
+    url: 'https://github.com/o/r/issues/1',
+    pendingPrice: { value: 500, unit: 'EUR_CENT' },
+    claimerUsers: [],
+    tryingUsers: [],
+  });
+  assert.equal(opp.amount, null);
+});
+
+test('bountyhub fixture maps escrow status and skips solved/retracted', () => {
+  const raw = readFixture('bountyhub.json').data;
+  const mapped = raw.map(mapBountyHubBounty).filter(Boolean);
+  assert.equal(mapped.length, raw.length, 'fixture has no solved or retracted rows');
+
+  const azeroth = mapped.find((o) => o.repo === 'azerothcore/azerothcore-wotlk');
+  assert.equal(azeroth.escrow, 'escrowed');
+  assert.equal(azeroth.amount.value, 200);
+  assert.equal(azeroth.issueState, 'open');
+  assert.equal(azeroth.url, 'https://github.com/azerothcore/azerothcore-wotlk/issues/22571');
+
+  const promised = mapped.find((o) => o.repo === 'react/react');
+  assert.equal(promised.escrow, 'promised');
+  assert.ok(promised.notes.some((n) => n.includes('promised')));
+
+  const frozen = mapped.find((o) => o.frozen);
+  assert.equal(frozen.repo, 'gqrx-sdr/gqrx');
+  assert.ok(frozen.notes.some((n) => n.includes('frozen')));
+
+  assert.equal(mapBountyHubBounty({ ...raw[0], solved: true }), null);
+  assert.equal(mapBountyHubBounty({ ...raw[0], retracted: true }), null);
+  assert.equal(mapBountyHubBounty({ ...raw[0], deletedAt: '2026-01-01' }), null);
+});
+
+test('bountyhub records exclusive assignees from both object and string forms', () => {
+  const base = {
+    id: 'b1',
+    title: 't',
+    htmlURL: 'https://github.com/o/r/issues/2',
+    repositoryFullName: 'o/r',
+    issueNumber: 2,
+    totalAmount: 15,
+    paymentStatus: 'PROMISED',
+    assignmentType: 'exclusive',
+    issueState: 'open',
+  };
+  const fromObject = mapBountyHubBounty({ ...base, assignee: { id: 9, username: 'alice' } });
+  assert.equal(fromObject.assignee, 'alice');
+  assert.equal(fromObject.assignment, 'exclusive');
+  assert.ok(fromObject.notes.some((n) => n.includes('@alice')));
+
+  const fromString = mapBountyHubBounty({ ...base, assignee: 'bob' });
+  assert.equal(fromString.assignee, 'bob');
+  assert.equal(mapBountyHubBounty({ ...base, assignee: null }).assignee, null);
+});
+
+test('github issue mapping extracts repo, amount and skips pull requests', () => {
+  const opp = mapGitHubIssue({
+    id: 42,
+    number: 7,
+    title: 'Fix pagination [$20 bounty]',
+    html_url: 'https://github.com/acme/lib/issues/7',
+    repository_url: 'https://api.github.com/repos/acme/lib',
+    state: 'open',
+    comments: 3,
+    created_at: '2026-12-01T00:00:00Z',
+  });
+  assert.equal(opp.repo, 'acme/lib');
+  assert.equal(opp.issueNumber, 7);
+  assert.equal(opp.amount.value, 20);
+  assert.equal(opp.competition.comments, 3);
+  assert.equal(mapGitHubIssue({ id: 1, html_url: 'x', pull_request: {} }), null);
+});

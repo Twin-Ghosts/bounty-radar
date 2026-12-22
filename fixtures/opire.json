@@ -1,0 +1,1289 @@
+[
+  {
+    "id": "01M9AZQW943VYMC9ND6JS80Y4V",
+    "title": "Example: an agent framework buys a job with a seller bond and claims it when nothing arrives",
+    "url": "https://github.com/agent402-dev/agent402-toolkit/issues/26",
+    "platform": "GitHub",
+    "featuredBy": null,
+    "claimerUsers": [
+      {
+        "id": "01KWF3V4HX9ZD4W11FBZ9AZ085",
+        "username": "drchamchi2-oss",
+        "avatarURL": "https://avatars.githubusercontent.com/u/249678638?v=4"
+      },
+      {
+        "id": "01M4GW14S519KS4QX8JPRZ82QJ",
+        "username": "nkumar987198-coder",
+        "avatarURL": "https://avatars.githubusercontent.com/u/243778276?v=4"
+      },
+      {
+        "id": "01M5171SCTNPKG6Q5GQNR7DY66",
+        "username": "samehbenhouria",
+        "avatarURL": "https://avatars.githubusercontent.com/u/94207450?v=4"
+      },
+      {
+        "id": "01M5YGDBE0CZ4ND877M8638X0P",
+        "username": "BP202302",
+        "avatarURL": "https://avatars.githubusercontent.com/u/141946842?v=4"
+      },
+      {
+        "id": "01M6465Q1H0CHCP0S1GFZGZT80",
+        "username": "DSP-AID",
+        "avatarURL": "https://avatars.githubusercontent.com/u/105992635?v=4"
+      },
+      {
+        "id": "01M92T42HK91GV5D54B95EDPWM",
+        "username": "lonely358",
+        "avatarURL": "https://avatars.githubusercontent.com/u/99464218?v=4"
+      },
+      {
+        "id": "01M92TSAHW4P7Z9M503AXBTNQE",
+        "username": "TechCodinz",
+        "avatarURL": "https://avatars.githubusercontent.com/u/212576771?v=4"
+      },
+      {
+        "id": "01M92TSJBHDEPH4BQ2CAP9PFT1",
+        "username": "rumangsanya",
+        "avatarURL": "https://avatars.githubusercontent.com/u/357031352?v=4"
+      },
+      {
+        "id": "01M9A1Q5TASGS5Y4VZFBPH7K9F",
+        "username": "raichu187",
+        "avatarURL": "https://avatars.githubusercontent.com/u/366343695?v=4"
+      },
+      {
+        "id": "01M9B00TNM7RHY8E5T3AGJANX0",
+        "username": "finsreturns-debug",
+        "avatarURL": "https://avatars.githubusercontent.com/u/325394201?v=4"
+      },
+      {
+        "id": "01M9B03BRA8RT6GG0WDXNNPQYQ",
+        "username": "qhuynguyen0812-cyber",
+        "avatarURL": "https://avatars.githubusercontent.com/u/240412591?v=4"
+      },
+      {
+        "id": "01M9B09A1528SWNQ7HFXR5MJAE",
+        "username": "hhddyhiid",
+        "avatarURL": "https://avatars.githubusercontent.com/u/213285962?v=4"
+      },
+      {
+        "id": "01M9B0D5ZNMM479SCT1VMNGTZN",
+        "username": "83935178a-creator",
+        "avatarURL": "https://avatars.githubusercontent.com/u/298627688?v=4"
+      },
+      {
+        "id": "01M9B4B1XYPBMNAAH6T9S20FZ7",
+        "username": "Seraphimchyk",
+        "avatarURL": "https://avatars.githubusercontent.com/u/70060526?v=4"
+      },
+      {
+        "id": "01M9BC83K7EWETSW1JKXBQB8NP",
+        "username": "sudobreakstuff",
+        "avatarURL": "https://avatars.githubusercontent.com/u/175135091?v=4"
+      },
+      {
+        "id": "01M9BCH1VZDHZVC1C68CJRHVXP",
+        "username": "dino835",
+        "avatarURL": "https://avatars.githubusercontent.com/u/198097525?v=4"
+      },
+      {
+        "id": "01M9BDSS1WWBPSKSQEZDW7DDK1",
+        "username": "dickycan42",
+        "avatarURL": "https://avatars.githubusercontent.com/u/100034789?v=4"
+      },
+      {
+        "id": "01M9BH1J7RP0K28R135FBEDNAY",
+        "username": "alayahenson",
+        "avatarURL": "https://avatars.githubusercontent.com/u/324034920?v=4"
+      },
+      {
+        "id": "01M9C2DDFBXFWPDMSK6EJMHFQQ",
+        "username": "Aperturesurvivor",
+        "avatarURL": "https://avatars.githubusercontent.com/u/196581433?v=4"
+      },
+      {
+        "id": "01M9C39M4AKSQXN7Y4EHQCE82A",
+        "username": "pjrpjr",
+        "avatarURL": "https://avatars.githubusercontent.com/u/127869239?v=4"
+      },
+      {
+        "id": "01M9C7RATPAGG7CV4E6AFBR0V4",
+        "username": "mediabeyondatlas-dev",
+        "avatarURL": "https://avatars.githubusercontent.com/u/315051966?v=4"
+      },
+      {
+        "id": "01M9C8Q4NRVK5J85A88RV7EVRS",
+        "username": "seriwinda24-del",
+        "avatarURL": "https://avatars.githubusercontent.com/u/356861855?v=4"
+      },
+      {
+        "id": "01M9D8N3BG985FMRZ77P56K3YA",
+        "username": "Allghzlll",
+        "avatarURL": "https://avatars.githubusercontent.com/u/175814451?v=4"
+      }
+    ],
+    "tryingUsers": [
+      {
+        "id": "01KWF3V4HX9ZD4W11FBZ9AZ085",
+        "username": "drchamchi2-oss",
+        "avatarURL": "https://avatars.githubusercontent.com/u/249678638?v=4"
+      },
+      {
+        "id": "01M4GW14S519KS4QX8JPRZ82QJ",
+        "username": "nkumar987198-coder",
+        "avatarURL": "https://avatars.githubusercontent.com/u/243778276?v=4"
+      },
+      {
+        "id": "01M5171SCTNPKG6Q5GQNR7DY66",
+        "username": "samehbenhouria",
+        "avatarURL": "https://avatars.githubusercontent.com/u/94207450?v=4"
+      },
+      {
+        "id": "01M5YGDBE0CZ4ND877M8638X0P",
+        "username": "BP202302",
+        "avatarURL": "https://avatars.githubusercontent.com/u/141946842?v=4"
+      },
+      {
+        "id": "01M6465Q1H0CHCP0S1GFZGZT80",
+        "username": "DSP-AID",
+        "avatarURL": "https://avatars.githubusercontent.com/u/105992635?v=4"
+      },
+      {
+        "id": "01M8N70YKZJG0A6TG5RNF391HB",
+        "username": "JMuse-fleet",
+        "avatarURL": "https://avatars.githubusercontent.com/u/362898908?v=4"
+      },
+      {
+        "id": "01M92T1RQGRCXVFVS3KNG8BFC4",
+        "username": "robin09110-collab",
+        "avatarURL": "https://avatars.githubusercontent.com/u/365151047?v=4"
+      },
+      {
+        "id": "01M92T42HK91GV5D54B95EDPWM",
+        "username": "lonely358",
+        "avatarURL": "https://avatars.githubusercontent.com/u/99464218?v=4"
+      },
+      {
+        "id": "01M92TSAHW4P7Z9M503AXBTNQE",
+        "username": "TechCodinz",
+        "avatarURL": "https://avatars.githubusercontent.com/u/212576771?v=4"
+      },
+      {
+        "id": "01M92TSJBHDEPH4BQ2CAP9PFT1",
+        "username": "rumangsanya",
+        "avatarURL": "https://avatars.githubusercontent.com/u/357031352?v=4"
+      },
+      {
+        "id": "01M9A1Q5TASGS5Y4VZFBPH7K9F",
+        "username": "raichu187",
+        "avatarURL": "https://avatars.githubusercontent.com/u/366343695?v=4"
+      },
+      {
+        "id": "01M9AZY1HH43T6Y5J66Q87HPRT",
+        "username": "1032311094",
+        "avatarURL": "https://avatars.githubusercontent.com/u/39941158?v=4"
+      },
+      {
+        "id": "01M9B00TNM7RHY8E5T3AGJANX0",
+        "username": "finsreturns-debug",
+        "avatarURL": "https://avatars.githubusercontent.com/u/325394201?v=4"
+      },
+      {
+        "id": "01M9B03BRA8RT6GG0WDXNNPQYQ",
+        "username": "qhuynguyen0812-cyber",
+        "avatarURL": "https://avatars.githubusercontent.com/u/240412591?v=4"
+      },
+      {
+        "id": "01M9B09A1528SWNQ7HFXR5MJAE",
+        "username": "hhddyhiid",
+        "avatarURL": "https://avatars.githubusercontent.com/u/213285962?v=4"
+      },
+      {
+        "id": "01M9B0D5ZNMM479SCT1VMNGTZN",
+        "username": "83935178a-creator",
+        "avatarURL": "https://avatars.githubusercontent.com/u/298627688?v=4"
+      },
+      {
+        "id": "01M9B0T7QXGE8BZW92250GDVSV",
+        "username": "foredstudio",
+        "avatarURL": "https://avatars.githubusercontent.com/u/59582103?v=4"
+      },
+      {
+        "id": "01M9B4B1XYPBMNAAH6T9S20FZ7",
+        "username": "Seraphimchyk",
+        "avatarURL": "https://avatars.githubusercontent.com/u/70060526?v=4"
+      },
+      {
+        "id": "01M9B678DYN18MHMDPERCXK48H",
+        "username": "TByrd22",
+        "avatarURL": "https://avatars.githubusercontent.com/u/209154990?v=4"
+      },
+      {
+        "id": "01M9B6Z8D7W5JVTNRDPVKYY0BB",
+        "username": "frankwhite-dev",
+        "avatarURL": "https://avatars.githubusercontent.com/u/327696609?v=4"
+      },
+      {
+        "id": "01M9BC83K7EWETSW1JKXBQB8NP",
+        "username": "sudobreakstuff",
+        "avatarURL": "https://avatars.githubusercontent.com/u/175135091?v=4"
+      },
+      {
+        "id": "01M9BCH1VZDHZVC1C68CJRHVXP",
+        "username": "dino835",
+        "avatarURL": "https://avatars.githubusercontent.com/u/198097525?v=4"
+      },
+      {
+        "id": "01M9BD80QHQ5MGWXJVSZD2DRTP",
+        "username": "TideBreaker34",
+        "avatarURL": "https://avatars.githubusercontent.com/u/254826437?v=4"
+      },
+      {
+        "id": "01M9BDSS1WWBPSKSQEZDW7DDK1",
+        "username": "dickycan42",
+        "avatarURL": "https://avatars.githubusercontent.com/u/100034789?v=4"
+      },
+      {
+        "id": "01M9BH1J7RP0K28R135FBEDNAY",
+        "username": "alayahenson",
+        "avatarURL": "https://avatars.githubusercontent.com/u/324034920?v=4"
+      },
+      {
+        "id": "01M9C2DDFBXFWPDMSK6EJMHFQQ",
+        "username": "Aperturesurvivor",
+        "avatarURL": "https://avatars.githubusercontent.com/u/196581433?v=4"
+      },
+      {
+        "id": "01M9C39M4AKSQXN7Y4EHQCE82A",
+        "username": "pjrpjr",
+        "avatarURL": "https://avatars.githubusercontent.com/u/127869239?v=4"
+      },
+      {
+        "id": "01M9C7RATPAGG7CV4E6AFBR0V4",
+        "username": "mediabeyondatlas-dev",
+        "avatarURL": "https://avatars.githubusercontent.com/u/315051966?v=4"
+      },
+      {
+        "id": "01M9C8Q4NRVK5J85A88RV7EVRS",
+        "username": "seriwinda24-del",
+        "avatarURL": "https://avatars.githubusercontent.com/u/356861855?v=4"
+      },
+      {
+        "id": "01M9CEWJ88T9A9RD77WQ7HJCBR",
+        "username": "moka-builds",
+        "avatarURL": "https://avatars.githubusercontent.com/u/366732750?v=4"
+      },
+      {
+        "id": "01M9CT7Q7JSE1N2ZE9DEYFBSER",
+        "username": "hklkalok",
+        "avatarURL": "https://avatars.githubusercontent.com/u/204383179?v=4"
+      },
+      {
+        "id": "01M9CTJ1WG77P91D9X2Q45K0X4",
+        "username": "iskopublic",
+        "avatarURL": "https://avatars.githubusercontent.com/u/356381867?v=4"
+      },
+      {
+        "id": "01M9D31R7TB939DPHC2G8Z98Y2",
+        "username": "grah-tt9178625",
+        "avatarURL": "https://avatars.githubusercontent.com/u/365985028?v=4"
+      },
+      {
+        "id": "01M9D8N3BG985FMRZ77P56K3YA",
+        "username": "Allghzlll",
+        "avatarURL": "https://avatars.githubusercontent.com/u/175814451?v=4"
+      },
+      {
+        "id": "01M9ECWQXAKPVN5NAAD9A52SN3",
+        "username": "u-abdullah-systems",
+        "avatarURL": "https://avatars.githubusercontent.com/u/237049870?v=4"
+      },
+      {
+        "id": "01M9EWYEC9T8A2XA44M4BX2DDX",
+        "username": "jezelmaefigueroa822-afk",
+        "avatarURL": "https://avatars.githubusercontent.com/u/365055828?v=4"
+      },
+      {
+        "id": "01M9XJ80VCCCNS0W6VN4VYA5JY",
+        "username": "scrollingreel",
+        "avatarURL": "https://avatars.githubusercontent.com/u/182167637?v=4"
+      }
+    ],
+    "programmingLanguages": [
+      "TypeScript",
+      "Rust",
+      "Python"
+    ],
+    "createdAt": 1796738904356,
+    "pendingPrice": {
+      "value": 10000,
+      "unit": "USD_CENT"
+    },
+    "organization": {
+      "id": "01M92RHZFGVBXMQH2TE660WB58",
+      "logoURL": "https://avatars.githubusercontent.com/u/358575090?v=4",
+      "url": "https://github.com/agent402-dev",
+      "name": "agent402-dev"
+    },
+    "project": {
+      "id": "01M92RJ6SSM5WWYX14EPDYKQN8",
+      "url": "https://github.com/agent402-dev/agent402-toolkit",
+      "name": "agent402-toolkit",
+      "isPublic": true,
+      "isBotInstalled": false
+    }
+  },
+  {
+    "id": "01M92RKGTBVWPVEBWFHKWJ8R8Z",
+    "title": "Example: pre-pay check of an x402 endpoint in a CrewAI agent",
+    "url": "https://github.com/agent402-dev/agent402-toolkit/issues/2",
+    "platform": "GitHub",
+    "featuredBy": null,
+    "claimerUsers": [
+      {
+        "id": "01M39ZCW3E7SSKFX8G2A99TARB",
+        "username": "Vee-Git",
+        "avatarURL": "https://avatars.githubusercontent.com/u/58627044?v=4"
+      },
+      {
+        "id": "01M92RF20GW973AH8FC9KGSQWS",
+        "username": "princeofchaos",
+        "avatarURL": "https://avatars.githubusercontent.com/u/26595531?v=4"
+      },
+      {
+        "id": "01M92RW5X8GCHKNGSRBPP2EPPT",
+        "username": "mugi-works-2026",
+        "avatarURL": "https://avatars.githubusercontent.com/u/365145868?v=4"
+      },
+      {
+        "id": "01M92SSFB9QAWEBVCYEQ8PT4A4",
+        "username": "IlhamEl777",
+        "avatarURL": "https://avatars.githubusercontent.com/u/106394125?v=4"
+      },
+      {
+        "id": "01M92T1RQGRCXVFVS3KNG8BFC4",
+        "username": "robin09110-collab",
+        "avatarURL": "https://avatars.githubusercontent.com/u/365151047?v=4"
+      },
+      {
+        "id": "01M92TSAHW4P7Z9M503AXBTNQE",
+        "username": "TechCodinz",
+        "avatarURL": "https://avatars.githubusercontent.com/u/212576771?v=4"
+      },
+      {
+        "id": "01M92TSJBHDEPH4BQ2CAP9PFT1",
+        "username": "rumangsanya",
+        "avatarURL": "https://avatars.githubusercontent.com/u/357031352?v=4"
+      },
+      {
+        "id": "01M92X89V1NQZT0RF5S6WCV08W",
+        "username": "riccardocens-code",
+        "avatarURL": "https://avatars.githubusercontent.com/u/365041153?v=4"
+      },
+      {
+        "id": "01M93RNXQEXVF2WJCFR4HDCB07",
+        "username": "dcshark",
+        "avatarURL": "https://avatars.githubusercontent.com/u/29026077?v=4"
+      },
+      {
+        "id": "01M947WAVM7Z0BE0N1J5G6BM0V",
+        "username": "TRAVWOLFKE",
+        "avatarURL": "https://avatars.githubusercontent.com/u/247157336?v=4"
+      },
+      {
+        "id": "01M9DCPGP8N23ZR4SFD4VPWJS6",
+        "username": "ZhuoSS",
+        "avatarURL": "https://avatars.githubusercontent.com/u/307694838?v=4"
+      }
+    ],
+    "tryingUsers": [
+      {
+        "id": "01M2VKKQ0VAEZTBB2RE3CSEVEE",
+        "username": "ArtyormSatori",
+        "avatarURL": "https://avatars.githubusercontent.com/u/61174708?v=4"
+      },
+      {
+        "id": "01M39ZCW3E7SSKFX8G2A99TARB",
+        "username": "Vee-Git",
+        "avatarURL": "https://avatars.githubusercontent.com/u/58627044?v=4"
+      },
+      {
+        "id": "01M5Q2D0YTQ8DJMPN8RFM4023T",
+        "username": "pythonyx135793",
+        "avatarURL": "https://avatars.githubusercontent.com/u/325767769?v=4"
+      },
+      {
+        "id": "01M8N70YKZJG0A6TG5RNF391HB",
+        "username": "JMuse-fleet",
+        "avatarURL": "https://avatars.githubusercontent.com/u/362898908?v=4"
+      },
+      {
+        "id": "01M8VK6Y64AKFF96XVSH7ZAR05",
+        "username": "Oxyz6968",
+        "avatarURL": "https://avatars.githubusercontent.com/u/171614560?v=4"
+      },
+      {
+        "id": "01M92RF20GW973AH8FC9KGSQWS",
+        "username": "princeofchaos",
+        "avatarURL": "https://avatars.githubusercontent.com/u/26595531?v=4"
+      },
+      {
+        "id": "01M92RW5X8GCHKNGSRBPP2EPPT",
+        "username": "mugi-works-2026",
+        "avatarURL": "https://avatars.githubusercontent.com/u/365145868?v=4"
+      },
+      {
+        "id": "01M92S14EJK8MBCWZXXKDCS1F8",
+        "username": "golubmihail03-dot",
+        "avatarURL": "https://avatars.githubusercontent.com/u/245845550?v=4"
+      },
+      {
+        "id": "01M92SSFB9QAWEBVCYEQ8PT4A4",
+        "username": "IlhamEl777",
+        "avatarURL": "https://avatars.githubusercontent.com/u/106394125?v=4"
+      },
+      {
+        "id": "01M92T1RQGRCXVFVS3KNG8BFC4",
+        "username": "robin09110-collab",
+        "avatarURL": "https://avatars.githubusercontent.com/u/365151047?v=4"
+      },
+      {
+        "id": "01M92T42HK91GV5D54B95EDPWM",
+        "username": "lonely358",
+        "avatarURL": "https://avatars.githubusercontent.com/u/99464218?v=4"
+      },
+      {
+        "id": "01M92TSAHW4P7Z9M503AXBTNQE",
+        "username": "TechCodinz",
+        "avatarURL": "https://avatars.githubusercontent.com/u/212576771?v=4"
+      },
+      {
+        "id": "01M92TSJBHDEPH4BQ2CAP9PFT1",
+        "username": "rumangsanya",
+        "avatarURL": "https://avatars.githubusercontent.com/u/357031352?v=4"
+      },
+      {
+        "id": "01M92X89V1NQZT0RF5S6WCV08W",
+        "username": "riccardocens-code",
+        "avatarURL": "https://avatars.githubusercontent.com/u/365041153?v=4"
+      },
+      {
+        "id": "01M93RNXQEXVF2WJCFR4HDCB07",
+        "username": "dcshark",
+        "avatarURL": "https://avatars.githubusercontent.com/u/29026077?v=4"
+      },
+      {
+        "id": "01M947WAVM7Z0BE0N1J5G6BM0V",
+        "username": "TRAVWOLFKE",
+        "avatarURL": "https://avatars.githubusercontent.com/u/247157336?v=4"
+      },
+      {
+        "id": "01M9A1Q5TASGS5Y4VZFBPH7K9F",
+        "username": "raichu187",
+        "avatarURL": "https://avatars.githubusercontent.com/u/366343695?v=4"
+      },
+      {
+        "id": "01M9ADJ6SCABWPMWYZP1QSAZKE",
+        "username": "balabhadrabagarti58",
+        "avatarURL": "https://avatars.githubusercontent.com/u/342992944?v=4"
+      },
+      {
+        "id": "01M9BX2J3E7RM4H2SADM0J91HC",
+        "username": "IncomeEngine-X-Genesis",
+        "avatarURL": "https://avatars.githubusercontent.com/u/366725637?v=4"
+      },
+      {
+        "id": "01M9DCPGP8N23ZR4SFD4VPWJS6",
+        "username": "ZhuoSS",
+        "avatarURL": "https://avatars.githubusercontent.com/u/307694838?v=4"
+      },
+      {
+        "id": "01M9GS4KWX501YTVJCF51CK96H",
+        "username": "nishankkumar23",
+        "avatarURL": "https://avatars.githubusercontent.com/u/226179284?v=4"
+      },
+      {
+        "id": "01M9HBA7K8GZZSSE8D7S7QHZQX",
+        "username": "lasog777-web",
+        "avatarURL": "https://avatars.githubusercontent.com/u/321662924?v=4"
+      }
+    ],
+    "programmingLanguages": [
+      "TypeScript",
+      "Rust",
+      "Python"
+    ],
+    "createdAt": 1796462986059,
+    "pendingPrice": {
+      "value": 10000,
+      "unit": "USD_CENT"
+    },
+    "organization": {
+      "id": "01M92RHZFGVBXMQH2TE660WB58",
+      "logoURL": "https://avatars.githubusercontent.com/u/358575090?v=4",
+      "url": "https://github.com/agent402-dev",
+      "name": "agent402-dev"
+    },
+    "project": {
+      "id": "01M92RJ6SSM5WWYX14EPDYKQN8",
+      "url": "https://github.com/agent402-dev/agent402-toolkit",
+      "name": "agent402-toolkit",
+      "isPublic": true,
+      "isBotInstalled": false
+    }
+  },
+  {
+    "id": "01KSXXX60RR76RSSXZXD0F4AGF",
+    "title": "c1work",
+    "url": "https://github.com/rodrigompy/bugb/issues/1",
+    "platform": "GitHub",
+    "featuredBy": null,
+    "claimerUsers": [],
+    "tryingUsers": [],
+    "programmingLanguages": [],
+    "createdAt": 1780194646040,
+    "pendingPrice": {
+      "value": 10000,
+      "unit": "USD_CENT"
+    },
+    "organization": {
+      "id": "01KSXXX5R3XKG9F7Z34JHFK2C5",
+      "logoURL": "https://avatars.githubusercontent.com/u/219452619?v=4",
+      "url": "https://github.com/rodrigompy",
+      "name": "rodrigompy"
+    },
+    "project": {
+      "id": "01KSXXX5Z4SYTRXCNER02C5A2D",
+      "url": "https://github.com/rodrigompy/bugb",
+      "name": "bugb",
+      "isPublic": true,
+      "isBotInstalled": false
+    }
+  },
+  {
+    "id": "01M92RMB4A8R14MEQ87QXFGK8M",
+    "title": "Example: pre-pay check of an x402 endpoint in a Mastra agent",
+    "url": "https://github.com/agent402-dev/agent402-toolkit/issues/3",
+    "platform": "GitHub",
+    "featuredBy": null,
+    "claimerUsers": [
+      {
+        "id": "01M39ZCW3E7SSKFX8G2A99TARB",
+        "username": "Vee-Git",
+        "avatarURL": "https://avatars.githubusercontent.com/u/58627044?v=4"
+      },
+      {
+        "id": "01M92RF20GW973AH8FC9KGSQWS",
+        "username": "princeofchaos",
+        "avatarURL": "https://avatars.githubusercontent.com/u/26595531?v=4"
+      },
+      {
+        "id": "01M92RW5X8GCHKNGSRBPP2EPPT",
+        "username": "mugi-works-2026",
+        "avatarURL": "https://avatars.githubusercontent.com/u/365145868?v=4"
+      },
+      {
+        "id": "01M92SQSKYE9CVD144Y1M198JP",
+        "username": "killdabeat91",
+        "avatarURL": "https://avatars.githubusercontent.com/u/126967392?v=4"
+      },
+      {
+        "id": "01M92SSFB9QAWEBVCYEQ8PT4A4",
+        "username": "IlhamEl777",
+        "avatarURL": "https://avatars.githubusercontent.com/u/106394125?v=4"
+      },
+      {
+        "id": "01M92TSJBHDEPH4BQ2CAP9PFT1",
+        "username": "rumangsanya",
+        "avatarURL": "https://avatars.githubusercontent.com/u/357031352?v=4"
+      },
+      {
+        "id": "01M92X89V1NQZT0RF5S6WCV08W",
+        "username": "riccardocens-code",
+        "avatarURL": "https://avatars.githubusercontent.com/u/365041153?v=4"
+      },
+      {
+        "id": "01M93RNXQEXVF2WJCFR4HDCB07",
+        "username": "dcshark",
+        "avatarURL": "https://avatars.githubusercontent.com/u/29026077?v=4"
+      },
+      {
+        "id": "01M95C0VKVRJT82PY3RG1HJD0M",
+        "username": "VnCi23",
+        "avatarURL": "https://avatars.githubusercontent.com/u/119119995?v=4"
+      }
+    ],
+    "tryingUsers": [
+      {
+        "id": "01M2VKKQ0VAEZTBB2RE3CSEVEE",
+        "username": "ArtyormSatori",
+        "avatarURL": "https://avatars.githubusercontent.com/u/61174708?v=4"
+      },
+      {
+        "id": "01M39ZCW3E7SSKFX8G2A99TARB",
+        "username": "Vee-Git",
+        "avatarURL": "https://avatars.githubusercontent.com/u/58627044?v=4"
+      },
+      {
+        "id": "01M5Q2D0YTQ8DJMPN8RFM4023T",
+        "username": "pythonyx135793",
+        "avatarURL": "https://avatars.githubusercontent.com/u/325767769?v=4"
+      },
+      {
+        "id": "01M92RF20GW973AH8FC9KGSQWS",
+        "username": "princeofchaos",
+        "avatarURL": "https://avatars.githubusercontent.com/u/26595531?v=4"
+      },
+      {
+        "id": "01M92RW5X8GCHKNGSRBPP2EPPT",
+        "username": "mugi-works-2026",
+        "avatarURL": "https://avatars.githubusercontent.com/u/365145868?v=4"
+      },
+      {
+        "id": "01M92SQSKYE9CVD144Y1M198JP",
+        "username": "killdabeat91",
+        "avatarURL": "https://avatars.githubusercontent.com/u/126967392?v=4"
+      },
+      {
+        "id": "01M92SSFB9QAWEBVCYEQ8PT4A4",
+        "username": "IlhamEl777",
+        "avatarURL": "https://avatars.githubusercontent.com/u/106394125?v=4"
+      },
+      {
+        "id": "01M92T42HK91GV5D54B95EDPWM",
+        "username": "lonely358",
+        "avatarURL": "https://avatars.githubusercontent.com/u/99464218?v=4"
+      },
+      {
+        "id": "01M92TSJBHDEPH4BQ2CAP9PFT1",
+        "username": "rumangsanya",
+        "avatarURL": "https://avatars.githubusercontent.com/u/357031352?v=4"
+      },
+      {
+        "id": "01M92X89V1NQZT0RF5S6WCV08W",
+        "username": "riccardocens-code",
+        "avatarURL": "https://avatars.githubusercontent.com/u/365041153?v=4"
+      },
+      {
+        "id": "01M93RNXQEXVF2WJCFR4HDCB07",
+        "username": "dcshark",
+        "avatarURL": "https://avatars.githubusercontent.com/u/29026077?v=4"
+      },
+      {
+        "id": "01M95C0VKVRJT82PY3RG1HJD0M",
+        "username": "VnCi23",
+        "avatarURL": "https://avatars.githubusercontent.com/u/119119995?v=4"
+      },
+      {
+        "id": "01M95HBNBASFCJP9S6M9WSQN8H",
+        "username": "nguyencongbaongoc",
+        "avatarURL": "https://avatars.githubusercontent.com/u/250549918?v=4"
+      },
+      {
+        "id": "01M9WCE6Q1AHFJGKKJ6RK741HE",
+        "username": "kcjsa",
+        "avatarURL": "https://avatars.githubusercontent.com/u/181620984?v=4"
+      }
+    ],
+    "programmingLanguages": [
+      "TypeScript",
+      "Rust",
+      "Python"
+    ],
+    "createdAt": 1796463013002,
+    "pendingPrice": {
+      "value": 5000,
+      "unit": "USD_CENT"
+    },
+    "organization": {
+      "id": "01M92RHZFGVBXMQH2TE660WB58",
+      "logoURL": "https://avatars.githubusercontent.com/u/358575090?v=4",
+      "url": "https://github.com/agent402-dev",
+      "name": "agent402-dev"
+    },
+    "project": {
+      "id": "01M92RJ6SSM5WWYX14EPDYKQN8",
+      "url": "https://github.com/agent402-dev/agent402-toolkit",
+      "name": "agent402-toolkit",
+      "isPublic": true,
+      "isBotInstalled": false
+    }
+  },
+  {
+    "id": "01J42C08V4J78ZAWH8JH2RQS8G",
+    "title": "research implementation for Windows",
+    "url": "https://github.com/radumarias/rencfs/issues/3",
+    "platform": "GitHub",
+    "featuredBy": null,
+    "claimerUsers": [],
+    "tryingUsers": [],
+    "programmingLanguages": [
+      "Rust"
+    ],
+    "createdAt": 1722361586532,
+    "pendingPrice": {
+      "value": 4200,
+      "unit": "USD_CENT"
+    },
+    "organization": {
+      "id": "01J42C08AZ48K958VHT5PQQQTX",
+      "logoURL": "https://avatars.githubusercontent.com/u/8073584?v=4",
+      "url": "https://github.com/radumarias",
+      "name": "radumarias"
+    },
+    "project": {
+      "id": "01J42C08CR747R4858H02ZCAYY",
+      "url": "https://github.com/radumarias/rencfs",
+      "name": "rencfs",
+      "isPublic": true,
+      "isBotInstalled": false
+    }
+  },
+  {
+    "id": "01HW8CK374Y67WDDZG22BYVZQ4",
+    "title": "500 Server Error - Auto Solve hcapcha",
+    "url": "https://github.com/flowese/UdioWrapper/issues/7",
+    "platform": "GitHub",
+    "featuredBy": null,
+    "claimerUsers": [
+      {
+        "id": "01J3811Y9C4R38ZCWR8BX2CCJV",
+        "username": "TintinSDev",
+        "avatarURL": "https://avatars.githubusercontent.com/u/69876670?v=4"
+      },
+      {
+        "id": "01KNGX3W0YV4MY3XJR6FQG1MC2",
+        "username": "williamjie777",
+        "avatarURL": "https://avatars.githubusercontent.com/u/267194184?v=4"
+      },
+      {
+        "id": "01KS1YMEZ4J7CBGV8VRGJGPZM7",
+        "username": "Myrarc",
+        "avatarURL": "https://avatars.githubusercontent.com/u/44331096?v=4"
+      },
+      {
+        "id": "01KSA2H0ZB76M2MQGRZ14X75WW",
+        "username": "ajarcoronet5415-commits",
+        "avatarURL": "https://avatars.githubusercontent.com/u/254227354?v=4"
+      },
+      {
+        "id": "01KSD706H6BMZ9WNNYNN136FJD",
+        "username": "laibailong72-cmd",
+        "avatarURL": "https://avatars.githubusercontent.com/u/284491311?v=4"
+      },
+      {
+        "id": "01KSHM8WCNNWC6J8E0659YZTE6",
+        "username": "XiamiTeam",
+        "avatarURL": "https://avatars.githubusercontent.com/u/287926002?v=4"
+      },
+      {
+        "id": "01KSM7PPTE5FJQ9Y77NDQ6XDE4",
+        "username": "gtx20060124-bot",
+        "avatarURL": "https://avatars.githubusercontent.com/u/273724447?v=4"
+      },
+      {
+        "id": "01KT893QBYNYTHVHNXE8TK0YWQ",
+        "username": "tlyyxjz",
+        "avatarURL": "https://avatars.githubusercontent.com/u/288498289?v=4"
+      },
+      {
+        "id": "01KTJXYB932KWEPGMFNK2ZZE1R",
+        "username": "benkwok1983-cmd",
+        "avatarURL": "https://avatars.githubusercontent.com/u/287615724?v=4"
+      },
+      {
+        "id": "01KTXZSMMR49GY8SFKC8BBTK43",
+        "username": "dmthong181096",
+        "avatarURL": "https://avatars.githubusercontent.com/u/66768695?v=4"
+      },
+      {
+        "id": "01KV4X334EBBMKTXVMZDY47ZZR",
+        "username": "sid200ok",
+        "avatarURL": "https://avatars.githubusercontent.com/u/173476326?v=4"
+      },
+      {
+        "id": "01KV5HRY54P18H897BS0M274TJ",
+        "username": "11545107008",
+        "avatarURL": "https://avatars.githubusercontent.com/u/253176184?v=4"
+      },
+      {
+        "id": "01KWCQHZ7AFD4045YYH0PNFNM8",
+        "username": "Hariprasad637",
+        "avatarURL": "https://avatars.githubusercontent.com/u/64980296?v=4"
+      },
+      {
+        "id": "01KX3TZXXPP2P67F52HK3BRRX2",
+        "username": "chfr19820610-cell",
+        "avatarURL": "https://avatars.githubusercontent.com/u/272714986?v=4"
+      },
+      {
+        "id": "01M2P4MSP2NZX19E7DNX9VAP4C",
+        "username": "gabitzza67",
+        "avatarURL": "https://avatars.githubusercontent.com/u/330181571?v=4"
+      },
+      {
+        "id": "01M31BQBTZZ01TG03JE2WCWQDZ",
+        "username": "Yumihariii",
+        "avatarURL": "https://avatars.githubusercontent.com/u/317584597?v=4"
+      },
+      {
+        "id": "01M3PDX4J58GHN6EETR8WVHX59",
+        "username": "yangalashashidharreddy",
+        "avatarURL": "https://avatars.githubusercontent.com/u/228934480?v=4"
+      },
+      {
+        "id": "01M3SQSKV81JHW2X1QT1SR59WG",
+        "username": "SamarthPD-21",
+        "avatarURL": "https://avatars.githubusercontent.com/u/180992152?v=4"
+      },
+      {
+        "id": "01M495HW4EHBBYPGYBS4Q6ZYHF",
+        "username": "SrvFernandes",
+        "avatarURL": "https://avatars.githubusercontent.com/u/113365880?v=4"
+      },
+      {
+        "id": "01M4E6SRQH1M3QR6W43VAAEDKD",
+        "username": "1939566682",
+        "avatarURL": "https://avatars.githubusercontent.com/u/233036075?v=4"
+      },
+      {
+        "id": "01M4KGEVDN7DWV5W6EPA4NX6WG",
+        "username": "smartcalsystems-sketch",
+        "avatarURL": "https://avatars.githubusercontent.com/u/335834193?v=4"
+      },
+      {
+        "id": "01M5B8E6EWR12T5NDHDH3BT9H5",
+        "username": "ryder777777",
+        "avatarURL": "https://avatars.githubusercontent.com/u/155237013?v=4"
+      },
+      {
+        "id": "01M5MNYHVAA5J0S0GJRGV3VZV2",
+        "username": "lipika2012",
+        "avatarURL": "https://avatars.githubusercontent.com/u/346974576?v=4"
+      },
+      {
+        "id": "01M5Y8M4J9M6KG2R4A7Z5WNFN1",
+        "username": "Code-Demon12",
+        "avatarURL": "https://avatars.githubusercontent.com/u/171536464?v=4"
+      },
+      {
+        "id": "01M66DYMJ8V9D5PDFA75H4JPYN",
+        "username": "pcgms2030",
+        "avatarURL": "https://avatars.githubusercontent.com/u/260085552?v=4"
+      },
+      {
+        "id": "01M66RG99MBYB7492MH3728M2F",
+        "username": "bhomvratrai-glitch",
+        "avatarURL": "https://avatars.githubusercontent.com/u/297586854?v=4"
+      },
+      {
+        "id": "01M6N1B6GE6JEEWN387RP8BM6S",
+        "username": "ShindeSaish",
+        "avatarURL": "https://avatars.githubusercontent.com/u/168617289?v=4"
+      },
+      {
+        "id": "01M6NSJVNXQQTT1WVVWCN8QJT4",
+        "username": "kumar246subham-afk",
+        "avatarURL": "https://avatars.githubusercontent.com/u/260617491?v=4"
+      },
+      {
+        "id": "01M6TPM5H4HZZAQSGJ7BR5W8GT",
+        "username": "knockknock10",
+        "avatarURL": "https://avatars.githubusercontent.com/u/116096166?v=4"
+      },
+      {
+        "id": "01M6XYVG8C200HQSQC8Y2276HH",
+        "username": "princejain756",
+        "avatarURL": "https://avatars.githubusercontent.com/u/117412569?v=4"
+      },
+      {
+        "id": "01M7F7B84FQTWFK9372K2JMHMA",
+        "username": "saad144247",
+        "avatarURL": "https://avatars.githubusercontent.com/u/189145659?v=4"
+      },
+      {
+        "id": "01M7Z5XFMZV24PG7WSFWS3J495",
+        "username": "amandaagain222-web",
+        "avatarURL": "https://avatars.githubusercontent.com/u/359107783?v=4"
+      },
+      {
+        "id": "01M83HYCC4KP4JMH7XHM6FA0A3",
+        "username": "tribhu05",
+        "avatarURL": "https://avatars.githubusercontent.com/u/174577762?v=4"
+      },
+      {
+        "id": "01M83KCDXC21SP2FJRKNZ7TD5Y",
+        "username": "Hkncbn89",
+        "avatarURL": "https://avatars.githubusercontent.com/u/158851406?v=4"
+      },
+      {
+        "id": "01M8BCQHCXC6TBRR7RRJTPN80D",
+        "username": "vegaspocketclip-bot",
+        "avatarURL": "https://avatars.githubusercontent.com/u/331208712?v=4"
+      },
+      {
+        "id": "01M8CEVAGDKN08MJEK2C47M6S7",
+        "username": "aditya1-collab",
+        "avatarURL": "https://avatars.githubusercontent.com/u/360338358?v=4"
+      },
+      {
+        "id": "01M8KXK53NYBV90QMP41E8J44J",
+        "username": "ur1el0",
+        "avatarURL": "https://avatars.githubusercontent.com/u/187933537?v=4"
+      },
+      {
+        "id": "01M94FV09YS2Y432Y4TKQMAGZ9",
+        "username": "TrueClaudia",
+        "avatarURL": "https://avatars.githubusercontent.com/u/365368685?v=4"
+      },
+      {
+        "id": "01M9C2B9VHPGZ9QQ1BTZS9W3NX",
+        "username": "jejd9256-max",
+        "avatarURL": "https://avatars.githubusercontent.com/u/360010388?v=4"
+      },
+      {
+        "id": "01M9JNE4WC2GG8KXHJ6KZ1X53K",
+        "username": "RamiIbrahim2002",
+        "avatarURL": "https://avatars.githubusercontent.com/u/152436224?v=4"
+      }
+    ],
+    "tryingUsers": [
+      {
+        "id": "01J3811Y9C4R38ZCWR8BX2CCJV",
+        "username": "TintinSDev",
+        "avatarURL": "https://avatars.githubusercontent.com/u/69876670?v=4"
+      },
+      {
+        "id": "01JE3K1CEDZV0JH4WNK1RX19W7",
+        "username": "javarcompany",
+        "avatarURL": "https://avatars.githubusercontent.com/u/55617502?v=4"
+      },
+      {
+        "id": "01KG2582KHFYHG7H8AXJS31HK9",
+        "username": "onish-cmd",
+        "avatarURL": "https://avatars.githubusercontent.com/u/136346254?v=4"
+      },
+      {
+        "id": "01KKEKSTRBVYZR6VEWJQQNRWXB",
+        "username": "sandip22890",
+        "avatarURL": "https://avatars.githubusercontent.com/u/243563446?v=4"
+      },
+      {
+        "id": "01KMPNS22YHABCYF1YS60GFGWD",
+        "username": "sidneisilvadev",
+        "avatarURL": "https://avatars.githubusercontent.com/u/42078612?v=4"
+      },
+      {
+        "id": "01KNGX3W0YV4MY3XJR6FQG1MC2",
+        "username": "williamjie777",
+        "avatarURL": "https://avatars.githubusercontent.com/u/267194184?v=4"
+      },
+      {
+        "id": "01KPD6SKQ9W0ZVTTCM4HPGXV8W",
+        "username": "BossChaos",
+        "avatarURL": "https://avatars.githubusercontent.com/u/276904968?v=4"
+      },
+      {
+        "id": "01KQYQ8V35B9VWSWN8DS4A5TYQ",
+        "username": "DataZahard",
+        "avatarURL": "https://avatars.githubusercontent.com/u/255703479?v=4"
+      },
+      {
+        "id": "01KRGD9X68B7WHMBGRJBGSDF7V",
+        "username": "LittleK-513",
+        "avatarURL": "https://avatars.githubusercontent.com/u/284190671?v=4"
+      },
+      {
+        "id": "01KS1YMEZ4J7CBGV8VRGJGPZM7",
+        "username": "Myrarc",
+        "avatarURL": "https://avatars.githubusercontent.com/u/44331096?v=4"
+      },
+      {
+        "id": "01KSA2H0ZB76M2MQGRZ14X75WW",
+        "username": "ajarcoronet5415-commits",
+        "avatarURL": "https://avatars.githubusercontent.com/u/254227354?v=4"
+      },
+      {
+        "id": "01KSD706H6BMZ9WNNYNN136FJD",
+        "username": "laibailong72-cmd",
+        "avatarURL": "https://avatars.githubusercontent.com/u/284491311?v=4"
+      },
+      {
+        "id": "01KSHM8WCNNWC6J8E0659YZTE6",
+        "username": "XiamiTeam",
+        "avatarURL": "https://avatars.githubusercontent.com/u/287926002?v=4"
+      },
+      {
+        "id": "01KSM7PPTE5FJQ9Y77NDQ6XDE4",
+        "username": "gtx20060124-bot",
+        "avatarURL": "https://avatars.githubusercontent.com/u/273724447?v=4"
+      },
+      {
+        "id": "01KT893QBYNYTHVHNXE8TK0YWQ",
+        "username": "tlyyxjz",
+        "avatarURL": "https://avatars.githubusercontent.com/u/288498289?v=4"
+      },
+      {
+        "id": "01KTJXYB932KWEPGMFNK2ZZE1R",
+        "username": "benkwok1983-cmd",
+        "avatarURL": "https://avatars.githubusercontent.com/u/287615724?v=4"
+      },
+      {
+        "id": "01KTXZSMMR49GY8SFKC8BBTK43",
+        "username": "dmthong181096",
+        "avatarURL": "https://avatars.githubusercontent.com/u/66768695?v=4"
+      },
+      {
+        "id": "01KV4X334EBBMKTXVMZDY47ZZR",
+        "username": "sid200ok",
+        "avatarURL": "https://avatars.githubusercontent.com/u/173476326?v=4"
+      },
+      {
+        "id": "01KV5HRY54P18H897BS0M274TJ",
+        "username": "11545107008",
+        "avatarURL": "https://avatars.githubusercontent.com/u/253176184?v=4"
+      },
+      {
+        "id": "01KWCQHZ7AFD4045YYH0PNFNM8",
+        "username": "Hariprasad637",
+        "avatarURL": "https://avatars.githubusercontent.com/u/64980296?v=4"
+      },
+      {
+        "id": "01KX3TZXXPP2P67F52HK3BRRX2",
+        "username": "chfr19820610-cell",
+        "avatarURL": "https://avatars.githubusercontent.com/u/272714986?v=4"
+      },
+      {
+        "id": "01KZ09ZFTDC0H9QG2BD0CBAW16",
+        "username": "dobleaa989",
+        "avatarURL": "https://avatars.githubusercontent.com/u/311961424?v=4"
+      },
+      {
+        "id": "01M2P4MSP2NZX19E7DNX9VAP4C",
+        "username": "gabitzza67",
+        "avatarURL": "https://avatars.githubusercontent.com/u/330181571?v=4"
+      },
+      {
+        "id": "01M31BQBTZZ01TG03JE2WCWQDZ",
+        "username": "Yumihariii",
+        "avatarURL": "https://avatars.githubusercontent.com/u/317584597?v=4"
+      },
+      {
+        "id": "01M35RYGAGEC8X9T3Z8VBTYSMC",
+        "username": "richa2014",
+        "avatarURL": "https://avatars.githubusercontent.com/u/39993999?v=4"
+      },
+      {
+        "id": "01M3J05D348C769HA63CC994VA",
+        "username": "tim777z",
+        "avatarURL": "https://avatars.githubusercontent.com/u/11827348?v=4"
+      },
+      {
+        "id": "01M3PDX4J58GHN6EETR8WVHX59",
+        "username": "yangalashashidharreddy",
+        "avatarURL": "https://avatars.githubusercontent.com/u/228934480?v=4"
+      },
+      {
+        "id": "01M3SQSKV81JHW2X1QT1SR59WG",
+        "username": "SamarthPD-21",
+        "avatarURL": "https://avatars.githubusercontent.com/u/180992152?v=4"
+      },
+      {
+        "id": "01M3TVQFPAD405V2TZK9J5W7X1",
+        "username": "lukelwang",
+        "avatarURL": "https://avatars.githubusercontent.com/u/5496485?v=4"
+      },
+      {
+        "id": "01M495HW4EHBBYPGYBS4Q6ZYHF",
+        "username": "SrvFernandes",
+        "avatarURL": "https://avatars.githubusercontent.com/u/113365880?v=4"
+      },
+      {
+        "id": "01M4E6SRQH1M3QR6W43VAAEDKD",
+        "username": "1939566682",
+        "avatarURL": "https://avatars.githubusercontent.com/u/233036075?v=4"
+      },
+      {
+        "id": "01M4KGEVDN7DWV5W6EPA4NX6WG",
+        "username": "smartcalsystems-sketch",
+        "avatarURL": "https://avatars.githubusercontent.com/u/335834193?v=4"
+      },
+      {
+        "id": "01M5B8E6EWR12T5NDHDH3BT9H5",
+        "username": "ryder777777",
+        "avatarURL": "https://avatars.githubusercontent.com/u/155237013?v=4"
+      },
+      {
+        "id": "01M5HH9JHFFKGBPT9RHJHG94XD",
+        "username": "YashSarankar",
+        "avatarURL": "https://avatars.githubusercontent.com/u/111907249?v=4"
+      },
+      {
+        "id": "01M5MNYHVAA5J0S0GJRGV3VZV2",
+        "username": "lipika2012",
+        "avatarURL": "https://avatars.githubusercontent.com/u/346974576?v=4"
+      },
+      {
+        "id": "01M5Y8M4J9M6KG2R4A7Z5WNFN1",
+        "username": "Code-Demon12",
+        "avatarURL": "https://avatars.githubusercontent.com/u/171536464?v=4"
+      },
+      {
+        "id": "01M66DYMJ8V9D5PDFA75H4JPYN",
+        "username": "pcgms2030",
+        "avatarURL": "https://avatars.githubusercontent.com/u/260085552?v=4"
+      },
+      {
+        "id": "01M66RG99MBYB7492MH3728M2F",
+        "username": "bhomvratrai-glitch",
+        "avatarURL": "https://avatars.githubusercontent.com/u/297586854?v=4"
+      },
+      {
+        "id": "01M6N1B6GE6JEEWN387RP8BM6S",
+        "username": "ShindeSaish",
+        "avatarURL": "https://avatars.githubusercontent.com/u/168617289?v=4"
+      },
+      {
+        "id": "01M6NSJVNXQQTT1WVVWCN8QJT4",
+        "username": "kumar246subham-afk",
+        "avatarURL": "https://avatars.githubusercontent.com/u/260617491?v=4"
+      },
+      {
+        "id": "01M6TPM5H4HZZAQSGJ7BR5W8GT",
+        "username": "knockknock10",
+        "avatarURL": "https://avatars.githubusercontent.com/u/116096166?v=4"
+      },
+      {
+        "id": "01M6XYVG8C200HQSQC8Y2276HH",
+        "username": "princejain756",
+        "avatarURL": "https://avatars.githubusercontent.com/u/117412569?v=4"
+      },
+      {
+        "id": "01M78C3FGWZA957HF38CCDX1EB",
+        "username": "levilimacode",
+        "avatarURL": "https://avatars.githubusercontent.com/u/355682922?v=4"
+      },
+      {
+        "id": "01M7F7B84FQTWFK9372K2JMHMA",
+        "username": "saad144247",
+        "avatarURL": "https://avatars.githubusercontent.com/u/189145659?v=4"
+      },
+      {
+        "id": "01M7NBD6JKPY3RNFV22VK9RB35",
+        "username": "Zayed177",
+        "avatarURL": "https://avatars.githubusercontent.com/u/75968251?v=4"
+      },
+      {
+        "id": "01M7T6AVT402J024Q3NHP1A3Q7",
+        "username": "hdrizzle06",
+        "avatarURL": "https://avatars.githubusercontent.com/u/358790472?v=4"
+      },
+      {
+        "id": "01M7Z5XFMZV24PG7WSFWS3J495",
+        "username": "amandaagain222-web",
+        "avatarURL": "https://avatars.githubusercontent.com/u/359107783?v=4"
+      },
+      {
+        "id": "01M81A2B3YQZ1JN4FY6DQ09K5T",
+        "username": "Piyanzi2026",
+        "avatarURL": "https://avatars.githubusercontent.com/u/320518023?v=4"
+      },
+      {
+        "id": "01M83HYCC4KP4JMH7XHM6FA0A3",
+        "username": "tribhu05",
+        "avatarURL": "https://avatars.githubusercontent.com/u/174577762?v=4"
+      },
+      {
+        "id": "01M83KCDXC21SP2FJRKNZ7TD5Y",
+        "username": "Hkncbn89",
+        "avatarURL": "https://avatars.githubusercontent.com/u/158851406?v=4"
+      },
+      {
+        "id": "01M8BCQHCXC6TBRR7RRJTPN80D",
+        "username": "vegaspocketclip-bot",
+        "avatarURL": "https://avatars.githubusercontent.com/u/331208712?v=4"
+      },
+      {
+        "id": "01M8CEVAGDKN08MJEK2C47M6S7",
+        "username": "aditya1-collab",
+        "avatarURL": "https://avatars.githubusercontent.com/u/360338358?v=4"
+      },
+      {
+        "id": "01M8EEJHD5BWNEN6WN8W748X4C",
+        "username": "surajmish",
+        "avatarURL": "https://avatars.githubusercontent.com/u/120054908?v=4"
+      },
+      {
+        "id": "01M8GFQP4MKJ7G4272JMJ2SGBH",
+        "username": "rhys-mor",
+        "avatarURL": "https://avatars.githubusercontent.com/u/95607396?v=4"
+      },
+      {
+        "id": "01M8JNES9RB89CCNYP260DZC7X",
+        "username": "surajofficalseo-cmd",
+        "avatarURL": "https://avatars.githubusercontent.com/u/362544610?v=4"
+      },
+      {
+        "id": "01M8KXK53NYBV90QMP41E8J44J",
+        "username": "ur1el0",
+        "avatarURL": "https://avatars.githubusercontent.com/u/187933537?v=4"
+      },
+      {
+        "id": "01M93225VN53C1Y40MHPBD94PJ",
+        "username": "alvinebintang24",
+        "avatarURL": "https://avatars.githubusercontent.com/u/233062162?v=4"
+      },
+      {
+        "id": "01M94FV09YS2Y432Y4TKQMAGZ9",
+        "username": "TrueClaudia",
+        "avatarURL": "https://avatars.githubusercontent.com/u/365368685?v=4"
+      },
+      {
+        "id": "01M96V2D8DGMVE6Q1CRQG9X0KS",
+        "username": "olioreb",
+        "avatarURL": "https://avatars.githubusercontent.com/u/301767707?v=4"
+      },
+      {
+        "id": "01M9BD80QHQ5MGWXJVSZD2DRTP",
+        "username": "TideBreaker34",
+        "avatarURL": "https://avatars.githubusercontent.com/u/254826437?v=4"
+      },
+      {
+        "id": "01M9C2B9VHPGZ9QQ1BTZS9W3NX",
+        "username": "jejd9256-max",
+        "avatarURL": "https://avatars.githubusercontent.com/u/360010388?v=4"
+      },
+      {
+        "id": "01M9DJVGR735YP4VZCP4AMB91V",
+        "username": "alisayfeddine",
+        "avatarURL": "https://avatars.githubusercontent.com/u/202060492?v=4"
+      },
+      {
+        "id": "01M9JNE4WC2GG8KXHJ6KZ1X53K",
+        "username": "RamiIbrahim2002",
+        "avatarURL": "https://avatars.githubusercontent.com/u/152436224?v=4"
+      }
+    ],
+    "programmingLanguages": [
+      "Python"
+    ],
+    "createdAt": 1713973595364,
+    "pendingPrice": {
+      "value": 2000,
+      "unit": "USD_CENT"
+    },
+    "organization": {
+      "id": "01HVM71E2KD0FGTY5AWYFTKFWA",
+      "logoURL": "https://avatars.githubusercontent.com/u/11386860?v=4",
+      "url": "https://github.com/flowese",
+      "name": "flowese"
+    },
+    "project": {
+      "id": "01HVM71ENVZ856EPT0PFYJ26MH",
+      "url": "https://github.com/flowese/UdioWrapper",
+      "name": "UdioWrapper",
+      "isPublic": true,
+      "isBotInstalled": true
+    }
+  }
+]

@@ -1,0 +1,139 @@
+#!/usr/bin/env node
+import process from 'node:process';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import { scan, DEFAULT_PLATFORMS, KNOWN_PLATFORMS, resolveToken } from '../src/index.js';
+import { renderTable, renderSummary, renderNotes } from '../src/render.js';
+
+const HELP = `bounty-radar — rank public open-source bounties by how winnable they actually are
+
+Usage:
+  bounty-radar [options]
+
+Options:
+  --platform <list>   Comma-separated sources: ${KNOWN_PLATFORMS.join(', ')} (default: ${DEFAULT_PLATFORMS.join(',')})
+  --github            Shorthand for --platform opire,bountyhub,github (needs a token)
+  --enrich            Check each listing against live GitHub data (issue state, linked PRs, repo liveness)
+                      Needs GH_TOKEN or GITHUB_TOKEN (tip: export GH_TOKEN=$(gh auth token))
+  --min <usd>         Drop listings below this amount
+  --top <n>           Show only the top n results
+  --all               Keep listings whose GitHub issue is closed
+  --reasons           Print the scoring reasons under each row
+  --notes             Print listing notes (stale/frozen/unknown-escrow warnings)
+  --json              Print the full result as JSON
+  --no-color          Disable ANSI colors
+  -h, --help          Show this help
+  -v, --version       Show the version
+
+What the score means (0-100, higher = more worth your time):
+  base 50, +25 escrowed funds, -15 promised-only payment,
+  -40 issue closed, -25 claimed, -35 already assigned, -20 frozen,
+  -8 per competing PR (capped at -45), -2 per claimer (capped -15),
+  -1 per 3 "trying" users (capped -10), -30 archived repo,
+  -10 stub repo (<5 stars), -15 no pushes for 6+ months.
+`;
+
+function parseArgs(argv) {
+  const opts = {
+    platforms: null,
+    enrich: false,
+    minAmount: 0,
+    top: 0,
+    includeClosed: false,
+    reasons: false,
+    notes: false,
+    json: false,
+    color: true,
+    help: false,
+    version: false,
+    fixture: null,
+  };
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    const next = () => {
+      const v = argv[++i];
+      if (v === undefined) throw new Error(`missing value for ${arg}`);
+      return v;
+    };
+    switch (arg) {
+      case '--platform': opts.platforms = next().split(',').map((s) => s.trim()).filter(Boolean); break;
+      case '--github': opts.platforms = [...DEFAULT_PLATFORMS, 'github']; break;
+      case '--enrich': opts.enrich = true; break;
+      case '--min': opts.minAmount = Number(next()); break;
+      case '--top': opts.top = Number(next()); break;
+      case '--all': opts.includeClosed = true; break;
+      case '--reasons': opts.reasons = true; break;
+      case '--notes': opts.notes = true; break;
+      case '--json': opts.json = true; break;
+      case '--no-color': opts.color = false; break;
+      case '--fixture': opts.fixture = next(); break;
+      case '-h': case '--help': opts.help = true; break;
+      case '-v': case '--version': opts.version = true; break;
+      default: throw new Error(`unknown option: ${arg}`);
+    }
+  }
+  for (const key of ['minAmount', 'top']) {
+    if (!Number.isFinite(opts[key]) || opts[key] < 0) throw new Error(`invalid numeric option: ${opts[key]}`);
+  }
+  return opts;
+}
+
+function fixtureFetch(fixture) {
+  return async (url) => {
+    const map = {
+      'api.opire.dev/rewards': fixture.opire,
+      'api.bountyhub.dev/api/bounties': fixture.bountyhub,
+    };
+    const hit = Object.entries(map).find(([needle]) => url.includes(needle));
+    if (!hit) throw new Error(`fixture has no response for ${url}`);
+    if (hit[1] === undefined) throw new Error(`fixture is missing "${hit[0]}"`);
+    return { ok: true, status: 200, statusText: 'OK', json: async () => hit[1] };
+  };
+}
+
+async function main() {
+  const opts = parseArgs(process.argv.slice(2));
+  if (opts.help) { process.stdout.write(HELP); return; }
+  if (opts.version) {
+    const pkgPath = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'package.json');
+    const pkg = JSON.parse(await readFile(pkgPath, 'utf8'));
+    process.stdout.write(`${pkg.version}\n`);
+    return;
+  }
+
+  let fetchImpl = fetch;
+  if (opts.fixture) {
+    const fixture = JSON.parse(await readFile(opts.fixture, 'utf8'));
+    fetchImpl = fixtureFetch(fixture);
+  }
+
+  const result = await scan({
+    platforms: opts.platforms ?? DEFAULT_PLATFORMS,
+    enrich: opts.enrich,
+    token: resolveToken(),
+    fetchImpl,
+    minAmount: opts.minAmount,
+    includeClosed: opts.includeClosed,
+    top: opts.top,
+  });
+
+  if (opts.json) {
+    process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+    return;
+  }
+
+  const useColor = opts.color && process.stdout.isTTY;
+  process.stdout.write(`${renderSummary(result)}\n\n`);
+  process.stdout.write(`${renderTable(result.opportunities, { color: useColor, reasons: opts.reasons })}\n`);
+  if (opts.notes) {
+    const notes = renderNotes(result.opportunities);
+    if (notes) process.stdout.write(`\nnotes:\n${notes}\n`);
+  }
+  if (result.errors.length && result.stats.fetched === 0) process.exitCode = 1;
+}
+
+main().catch((err) => {
+  process.stderr.write(`bounty-radar: ${err.message}\n`);
+  process.exitCode = 1;
+});
