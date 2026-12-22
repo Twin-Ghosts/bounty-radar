@@ -43,6 +43,7 @@ export function scoreOpportunity(opp, { now = new Date() } = {}) {
     add(-Math.min(30, 2 * c.submissions), `${c.submissions} submission${c.submissions > 1 ? 's' : ''}`);
   }
   if (opp.agentAccess === 'HUMAN_ONLY') add(-10, 'submissions are human-only');
+  if (opp.region) add(-10, `region-restricted to ${opp.region}`);
   if (typeof c.comments === 'number' && c.comments >= 10) {
     add(-Math.min(10, Math.floor(c.comments / 10)), `${c.comments} issue comments`);
   }

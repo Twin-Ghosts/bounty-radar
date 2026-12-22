@@ -34,7 +34,8 @@ What the score means (0-100, higher = more worth your time):
   base 50, +25 escrowed funds, -15 promised-only payment,
   -40 issue closed, -25 claimed, -35 already assigned, -20 frozen,
   -8 per competing PR (capped at -45), -2 per claimer (capped -15),
-  -1 per 3 "trying" users (capped -10), -30 archived repo,
+  -1 per 3 "trying" users (capped -10), -2 per submission (capped -30),
+  -10 human-only, -10 region-locked, -30 archived repo,
   -10 stub repo (<5 stars), -15 no pushes for 6+ months.
 `;
 

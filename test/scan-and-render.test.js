@@ -52,7 +52,8 @@ test('scan ranks all default platforms and prefers escrowed listings', async () 
   assert.equal(superteam.length, 8);
   const zeroSubs = superteam.find((o) => o.competition.submissions === 0);
   assert.equal(zeroSubs.agentAccess, 'HUMAN_ONLY');
-  assert.equal(zeroSubs.score, 35);
+  assert.equal(zeroSubs.score, 25);
+  assert.ok(zeroSubs.reasons.some((r) => r.includes('region-restricted to Malaysia')));
   assert.equal(zeroSubs.deadline, '2027-02-13T23:59:59.000Z');
   const swarmed = superteam.find((o) => o.competition.submissions > 100);
   assert.ok(swarmed.reasons.some((r) => r.includes('human-only')));

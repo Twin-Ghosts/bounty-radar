@@ -121,6 +121,7 @@ Higher = more worth your time. Base score is 50.
 | Each 3 "trying" users (Opire) | −1, capped at −10 | |
 | Each submission (Superteam Earn) | −2, capped at −30 | same swarm dynamics as PRs |
 | Listing is human-only (`agentAccess=HUMAN_ONLY`) | −10 | terms exclude AI agents |
+| Listing is region-restricted (Superteam `region`) | −10 | only open to residents of that region |
 | 10+ issue comments | −1 per 10, capped at −10 | noise / long thread |
 | Repo archived | −30 | no merges will happen |
 | Repo < 5 stars | −10 | usually a stub or a farm |
